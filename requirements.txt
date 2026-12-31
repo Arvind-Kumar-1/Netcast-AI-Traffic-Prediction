@@ -1,0 +1,16 @@
+numpy==2.3.0
+matplotlib==3.10.3
+pandas==2.2.3
+torch==2.8.0
+codecarbon==3.0.7
+psutil==7.0.0
+scipy==1.16.1
+xgboost==3.0.4
+statsmodels==0.14.5
+patsy==1.0.1
+vmdpy==0.2
+requests>=2.31,<3
+fastapi==0.116.1
+uvicorn==0.35.0
+pydantic==2.11.7
+httpx==0.28.1

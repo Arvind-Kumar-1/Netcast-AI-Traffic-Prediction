@@ -1,0 +1,84 @@
+# Data and forecast timing
+What exactly does the system predict?
+It predicts aggregate network throughput in megabits per second during one future minute. At 08:40, a 15-minute forecast targets 08:55. It does not average the intervening 15 minutes or predict every point along the chart’s dashed line.
+Why did you choose CESNET and Milan?
+CESNET-AGG23 gives us minute-level aggregate traffic for short-term prediction. The Milan series lets us check a published week-ahead experiment on hourly mobile activity. The source, sampling interval and units differ, so we compare methods within each dataset.
+How did you prepare the CESNET data?
+We converted byte rates to Mbps by multiplying by eight and dividing by one million. We kept the 301 missing minutes on the time grid alongside 96,882 observed minutes. We excluded windows with missing inputs, targets or daily reference readings.
+Why use 60 readings? Does that give every method the same information?
+An hour keeps the learned models’ input histories comparable and fits our application. We did not optimize the window length. The daily lookup is an explicit exception because it uses the corresponding minute one day earlier.
+Why did you split the series chronologically?
+Randomly mixing overlapping windows can put near-identical histories in training and testing. We allocated the first 70% to fitting, the next 15% to validation and the last 15% to testing. The final fitting label could be no later than the first validation forecast origin.
+Is it leakage to use earlier test observations as inputs?
+In rolling evaluation, a measurement becomes available once its timestamp passes. At 09:00 we may use the 09:00 reading, even if it was a previous target. The model weights stay fixed. A forecast issued at 08:40 cannot use that same 09:00 reading.
+!Follow-up exercise   Draw the input window for the 08:55 target at a 15-minute lead. It runs from 07:41 through 08:40, inclusive.
+# Models and signal decomposition
+How do ten methods produce 102 evaluation runs?
+Each horizon has four single runs for persistence, daily naive, ridge and XGBoost. Three input types crossed with two recurrent architectures and five seeds add 30 runs. That gives 34 per horizon and 102 across three horizons. The neural scores average individual fits.
+What is residual forecasting?
+The model learns the future value minus the latest observed value. We add its predicted change back to the latest reading. A zero correction gives the persistence forecast. Ridge instead fits the target level directly.
+How does XGBoost work, and how did you tune it?
+It adds trees sequentially to reduce prediction loss. We tested depth and round pairs of (3, 120), (5, 120) and (5, 240) on an inner chronological split. All three horizons selected depth 5 and 240 rounds, with a learning rate of 0.08.
+How do LSTM and GRU differ?
+An LSTM maintains a cell state and uses input, forget and output gates. A GRU uses update and reset gates with a hidden state. We compared one recurrent layer with 12 hidden units in each case. The fixed width leaves differences in parameter count.
+What does Haar decomposition do to this window?
+We repeat each four-reading mean to form a coarse level. A second channel captures the difference between pair means and the coarse level. The last captures individual readings minus their pair means. Adding the three channels recovers the input.
+How is variational mode decomposition different?
+VMD estimates components concentrated around frequency centers. We used three modes with a fixed zero-frequency component, penalty 2,000 and zero dual step. We normalized and mirrored each window independently, then restored the modes to Mbps before standardization.
+!If asked about novelty   Haar and VMD already appear in traffic research. Our contribution is a controlled comparison across horizons and an audit of what information each forecast could use.
+# Fairness and experimental design
+Why did you revise the VMD implementation?
+The early version stopped after 25 sweeps, before some windows had settled. We changed normalization, frequency handling and the stopping rule together. We can evaluate the revised method as a whole, but cannot assign the improvement to a single change.
+How do you know the revised VMD converged?
+We monitored the sum of squared complex mode updates divided by the mirrored length of 120. Each window stopped at or below 1 × 10⁻¹⁰, with a cap of 2,000 sweeps. All 67,493 fitting windows at 15 minutes converged. The slowest needed 1,620 sweeps.
+How did you verify numerical accuracy?
+Across 128 sampled histories, the mean matched-mode RMSE against vmdpy 0.2 was 0.163 Mbps. This measures agreement between implementations. It differs from the forecasting RMSE, which compares predicted traffic with future observations.
+Did the neural networks get a fair chance?
+We held the training budget fixed at three epochs, batch size 512, and used Adam. A three-rate search at 15 minutes selected 0.005 for all six families. We transferred that rate to the other horizons. Longer training and separate searches could change the ranking.
+Why use five seeds if you already have thousands of targets?
+Seeds measure sensitivity to training randomness. Test minutes measure performance across changing traffic. Raw GRU at 60 minutes had a seed standard deviation of 93.07 Mbps. A single fit could give a misleading impression of typical performance.
+How did you keep the final test independent?
+We selected XGBoost on validation and recorded the settings, file hashes and evaluation rules before scoring. We used the frozen weights without refitting on validation. A future model selected using these results needs a fresh test period.
+!Hard follow-up   Does adding channels change capacity? Yes. Three channels add input weights. A matched-parameter experiment would help distinguish representation effects from capacity effects.
+# Accuracy and uncertainty
+Why report three metrics?
+MAE is the average absolute miss in Mbps. RMSE squares the errors before averaging and taking a square root, giving large misses more weight. sMAPE expresses relative error using both actual and predicted magnitudes. We set the contribution to zero if both are zero.
+Did XGBoost win at five minutes?
+It had the lowest MAE, 300.27 Mbps versus 301.07 for ridge. The paired difference was −0.80 Mbps with a 95% interval of −5.53 to +4.31. Ridge had slightly lower RMSE and ran faster. I would describe the five-minute result as a practical near tie.
+Why use a block bootstrap?
+Adjacent errors are correlated. We paired models by target minute, averaged neural absolute errors across seeds and resampled consecutive 360-minute blocks of the difference series. We used 2,000 circular resamples and the 2.5th and 97.5th percentiles.
+What do those intervals leave out?
+They describe variation over time conditional on the fitted models. They exclude retraining uncertainty and have no adjustment for multiple comparisons. They are also different from a prediction interval for a future traffic value.
+How can you say decomposition helped if XGBoost still won?
+At 60 minutes, raw GRU scored 745.16 Mbps MAE and VMD-GRU scored 707.31, a 37.85 Mbps improvement. XGBoost still scored 652.40. Improving a recurrent model and beating the strongest baseline are separate questions.
+How did you calculate the 28.84% improvement?
+At one hour, persistence had MAE 916.85 and XGBoost had 652.40 Mbps. Subtract the latter from the former, divide by 916.85 and multiply by 100. The result describes a relative reduction in MAE. It does not mean that 28.84% of forecasts were correct.
+!If challenged on shorter horizons   Raw inputs had lower mean MAE in all eight comparisons at five and fifteen minutes. Four paired intervals included zero, so the strength of evidence varied.
+# Milan replication and research contribution
+What is your original research contribution?
+We tested when decomposition helps under a common forecast-time constraint and measured the extra computing cost. We also reproduced published Milan scores and isolated how restricting preprocessing to observable history changed the decomposed statistical forecast.
+Which experiment did you reproduce?
+Ferreira and colleagues forecast 168 hourly activity values for Milan cell 1051 after 55 days of history. We matched their regular SARIMA result of 2.911 MAE and 12.827 MSE and their decomposed result of 2.733 MAE and 11.452 MSE to three decimal places.
+Why is reproducing the published score insufficient?
+The released decomposition smooths across the forecast boundary and estimates a seasonal profile from all 62 days. We repeated both operations using only the first 55 days. MAE rose by 0.101 to 2.834 activity units, and MSE rose to 12.395.
+Does that prove decomposition was useless?
+No. The history-only version still had lower MAE than the regular SARIMA result of 2.911. Both decomposed fits produced optimizer convergence warnings. The scores describe the returned solutions for this one cell and week.
+What was wrong with the neural forecast alignment?
+The last validation input contained 23 observations from the test week. The first recursive prediction corresponded to index 1343, while scoring began at 1320. We used the last 24 hours before index 1320 and aligned the first forecast to that index.
+Was the neural study an exact replication?
+No. We used a 100-epoch PyTorch check with seed 41. The notebooks used 1,000 epochs and a wider search. Correcting the boundary and alignment raised LSTM MAE from 2.757 to 3.091 but lowered simple RNN MAE from 3.486 to 3.336.
+!If asked about other cells   Ridge led both rolling horizons on cell 950. XGBoost led at one hour on cell 951 and weekly persistence led at six hours. These were separate validation comparisons.
+# Explanations and application design
+What does a SHAP contribution explain?
+TreeSHAP assigns signed contributions to the model’s predicted change. Add the latest observation, the tree bias and all 60 contributions to recover the forecast. Correlated lags can share information, so their rankings cannot identify the physical cause of a change.
+Can an explanation be accurate when the forecast is wrong?
+Yes. At 08:40, 3,624.43 Mbps plus a bias of 1.38 and signed contributions totaling 77.87 gave 3,703.68 Mbps at 08:45. Actual traffic fell to 3,445.32 Mbps. The explanation reconstructs what the model predicted, even when it missed the direction.
+Why does the dashboard call lag 119 a reading from 59 minutes earlier?
+The API measures lag from the target. The dashboard measures age from the forecast origin. At a 60-minute lead, age equals 119 minus 60, or 59 minutes. That is the oldest reading in the 60-observation history.
+Why is the application slower than your benchmark?
+The 0.264 ms one-hour XGBoost figure is a median warm CPU call. Live inference can include initial model loading and requested SHAP computation. The browser also waits for transport, storage and rendering. We estimated energy under a fixed 52.5 W assumption.
+How do you verify which model made a prediction?
+FastAPI checks the release manifest and requested model against saved hashes. It validates 240 trees and the expected lag order. SQLite saves the versioned response and latest reading. Keep the input file separately because history omits the full 60-value array.
+What would you change before a production rollout?
+I would test on new networks and seasons, add authentication and retention rules, and measure concurrent demand and drift. For capacity planning I would evaluate peak underprediction and calibrated uncertainty. Our current service produces a point forecast on a local machine.
+!Evidence check   The test covered 43,734 explanations. The largest reconstruction discrepancy was about 0.00514 Mbps. That is attribution arithmetic, not forecast MAE.

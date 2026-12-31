@@ -1,0 +1,26 @@
+{
+  "name": "netcast-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/data.test.js",
+    "test:app": "npm run build && node application.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.562.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "recharts": "3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@vitejs/plugin-react": "5.1.2",
+    "playwright-core": "1.56.1",
+    "tailwindcss": "4.1.18",
+    "vite": "7.3.1"
+  }
+}

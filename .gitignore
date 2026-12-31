@@ -1,0 +1,22 @@
+__pycache__/
+.venv/
+.packages/
+.energy/
+datasets/raw/
+*.pt
+backend/data/
+frontend/node_modules/
+frontend/dist/
+
+# Submission archives, extracted copies and document render proofs
+/submission/
+/paper/proof/
+/project_report/proof/
+/viva/proof/
+
+# Local configuration and caches
+.env
+.env.*
+!.env.example
+*.py[cod]
+.pytest_cache/

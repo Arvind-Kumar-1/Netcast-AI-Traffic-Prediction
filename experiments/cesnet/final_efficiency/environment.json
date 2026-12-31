@@ -1,0 +1,12 @@
+{
+  "freeze": "7769a5222d944974af470d501b26cb2a68cdae84b9d088fb406df6e7e84db291",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.2",
+  "torch": "2.8.0+cpu",
+  "xgb": "3.0.4",
+  "numpy": "2.3.0",
+  "threads": 3,
+  "assumed_watts": 52.5,
+  "power_measured": false
+}

@@ -1,0 +1,17 @@
+{
+  "reference_revision": "c78e37366721df99a7bf7cac65d0915f5437ae93",
+  "input_sha256": {
+    "CellID950.csv": "832b4b8be69fcb0874e5b1c576e69dd0f83e865d94cf48861065d92379c18578",
+    "CellID951.csv": "b9d70ec19387f3be2f8647477f1defb3f9bf19ce56cbee8e40f8f978f48c25c5",
+    "CellID952.csv": "b9d70ec19387f3be2f8647477f1defb3f9bf19ce56cbee8e40f8f978f48c25c5",
+    "ID_labels.csv": "bde8fe4b28d11d06eb98a4765b5a8a50bd3cdf61b37b1ef3c50c4e2942612223",
+    "matrixTS.csv": "36165238ca6e5c9f2df15eeafeeee35224dbb73810d0165a57b176ea3b60a612"
+  },
+  "python": "3.13.2",
+  "statsmodels": "0.14.5",
+  "torch": "2.8.0+cpu",
+  "forecast_origin_zero_based": 1320,
+  "forecast_hours": 168,
+  "neural_seed": 41,
+  "neural_epochs": 100
+}

@@ -1,0 +1,45 @@
+{
+  "freeze": "7769a5222d944974af470d501b26cb2a68cdae84b9d088fb406df6e7e84db291",
+  "xgboost": "3.0.4",
+  "horizons": {
+    "5": {
+      "n": 14578,
+      "low_max": 2874.198594265795,
+      "high_min": 8940.954328723321,
+      "max_error_mbps": {
+        "persistence": 1.8189894035458565e-12,
+        "replay": 1.8189894035458565e-12,
+        "residual": 0.0016191676259040833,
+        "reconstruction": 0.0016191676259040833
+      },
+      "reference_sha256": "064dc2d25958b4ec4a11d3904fa7661d4f601909f9dae247f6a3c6869aa1c73b",
+      "output_sha256": "997f6547acd73b5275dc45b8f9b3f0c16ea662d5491a52c2f62b1abcdf0238f4"
+    },
+    "15": {
+      "n": 14578,
+      "low_max": 2872.7596882419602,
+      "high_min": 8941.236751326447,
+      "max_error_mbps": {
+        "persistence": 1.8189894035458565e-12,
+        "replay": 1.8189894035458565e-12,
+        "residual": 0.004524707794189453,
+        "reconstruction": 0.004524707794189453
+      },
+      "reference_sha256": "a6ee20a3556b716c018b7ae78b4826bf3519f01620a4a909b6299ac51d75b4d7",
+      "output_sha256": "f06068610cdb75b8c852eb286592ba69fbb2336e481c9ea95cccb3a16c88d0be"
+    },
+    "60": {
+      "n": 14578,
+      "low_max": 2874.7859735361167,
+      "high_min": 8946.206960200829,
+      "max_error_mbps": {
+        "persistence": 1.8189894035458565e-12,
+        "replay": 1.8189894035458565e-12,
+        "residual": 0.005137383937835693,
+        "reconstruction": 0.005137383937835693
+      },
+      "reference_sha256": "39363679a3ac46dc5ac0b74b66cba2c072167ec19f958bbc58c4a959a04eb4f0",
+      "output_sha256": "3836d8e7f5582ec08221b0429865367425f2b3410cc5bebf4d022f1003c1107a"
+    }
+  }
+}

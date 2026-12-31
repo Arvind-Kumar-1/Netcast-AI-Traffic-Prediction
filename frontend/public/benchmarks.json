@@ -1,0 +1,4736 @@
+{
+  "dataset": "CESNET-AGG23",
+  "period": "test",
+  "targets": 14578,
+  "test_start": "2023-04-23 08:45:00",
+  "test_end": "2023-05-03 11:42:00",
+  "artifact_version": "cesnet-frozen-7769a5222d94",
+  "freeze_sha256": "7769a5222d944974af470d501b26cb2a68cdae84b9d088fb406df6e7e84db291",
+  "horizons": [
+    {
+      "horizon_minutes": 5,
+      "models": [
+        {
+          "id": "xgboost",
+          "name": "XGBoost",
+          "mae": 300.2704063643433,
+          "rmse": 424.83550303802366,
+          "smape_pct": 6.603928487195902,
+          "runs": 1,
+          "p50_ms": 0.2398499982518842,
+          "p95_ms": 0.3851699990264023,
+          "batch_s": 0.0392733000007865,
+          "batch_peak_mib": 476.03515625,
+          "file_bytes": 840304.0
+        },
+        {
+          "id": "ridge",
+          "name": "Ridge",
+          "mae": 301.0692707452923,
+          "rmse": 424.7918160373406,
+          "smape_pct": 6.621190928910632,
+          "runs": 1,
+          "p50_ms": 0.004000001354143,
+          "p95_ms": 0.0068000008468516,
+          "batch_s": 0.0020351999992271,
+          "batch_peak_mib": 480.51171875,
+          "file_bytes": 2426.0
+        },
+        {
+          "id": "raw_gru",
+          "name": "Raw GRU",
+          "mae": 311.3524233752056,
+          "rmse": 438.8875643655848,
+          "smape_pct": 6.887430186517703,
+          "runs": 5,
+          "p50_ms": 1.6473499999847263,
+          "p95_ms": 2.947814999788532,
+          "batch_s": 0.5147073999978602,
+          "batch_peak_mib": 342.921875,
+          "file_bytes": 6081.0
+        },
+        {
+          "id": "raw_lstm",
+          "name": "Raw LSTM",
+          "mae": 316.3223060821664,
+          "rmse": 446.2412796774548,
+          "smape_pct": 6.992536635701796,
+          "runs": 5,
+          "p50_ms": 1.6848500017658807,
+          "p95_ms": 2.279750000525381,
+          "batch_s": 0.1906823999997868,
+          "batch_peak_mib": 338.48046875,
+          "file_bytes": 6864.0
+        },
+        {
+          "id": "haar_gru",
+          "name": "Haar GRU",
+          "mae": 316.6259483550607,
+          "rmse": 443.64952047190616,
+          "smape_pct": 7.029561635791926,
+          "runs": 5,
+          "p50_ms": 1.6250000007858034,
+          "p95_ms": 2.6293850003639805,
+          "batch_s": 0.534649500001251,
+          "batch_peak_mib": 353.2109375,
+          "file_bytes": 6416.0
+        },
+        {
+          "id": "haar_lstm",
+          "name": "Haar LSTM",
+          "mae": 319.2969276405117,
+          "rmse": 448.7538139890395,
+          "smape_pct": 7.062610884530419,
+          "runs": 5,
+          "p50_ms": 1.9368500015843888,
+          "p95_ms": 2.542804999393411,
+          "batch_s": 0.3019451000000117,
+          "batch_peak_mib": 353.2109375,
+          "file_bytes": 7327.0
+        },
+        {
+          "id": "vmd_lstm",
+          "name": "Revised VMD-LSTM",
+          "mae": 323.8585599673894,
+          "rmse": 458.3310586805181,
+          "smape_pct": 7.1792522530523994,
+          "runs": 5,
+          "p50_ms": 4.797549998329487,
+          "p95_ms": 12.11837500068213,
+          "batch_s": 6.557244199997513,
+          "batch_peak_mib": 367.6328125,
+          "file_bytes": 7440.0
+        },
+        {
+          "id": "vmd_gru",
+          "name": "Revised VMD-GRU",
+          "mae": 324.8150790947967,
+          "rmse": 459.3860578682692,
+          "smape_pct": 7.216969208480298,
+          "runs": 5,
+          "p50_ms": 4.4809000009991,
+          "p95_ms": 11.5179549991808,
+          "batch_s": 6.759281899994676,
+          "batch_peak_mib": 367.6328125,
+          "file_bytes": 6529.0
+        },
+        {
+          "id": "persistence",
+          "name": "Persistence",
+          "mae": 332.80126726979205,
+          "rmse": 473.85878912563095,
+          "smape_pct": 7.37542043511275,
+          "runs": 1
+        },
+        {
+          "id": "daily",
+          "name": "Daily naive",
+          "mae": 1472.2334235035398,
+          "rmse": 2473.48278397188,
+          "smape_pct": 26.136124608527574,
+          "runs": 1
+        }
+      ],
+      "shap": {
+        "all": [
+          {
+            "age": 0,
+            "feature": "lag_5",
+            "mean_abs_mbps": 566.5593877366082,
+            "n": 14578
+          },
+          {
+            "age": 5,
+            "feature": "lag_10",
+            "mean_abs_mbps": 160.16870447419836,
+            "n": 14578
+          },
+          {
+            "age": 8,
+            "feature": "lag_13",
+            "mean_abs_mbps": 74.22665422428,
+            "n": 14578
+          },
+          {
+            "age": 2,
+            "feature": "lag_7",
+            "mean_abs_mbps": 67.43281960212761,
+            "n": 14578
+          },
+          {
+            "age": 25,
+            "feature": "lag_30",
+            "mean_abs_mbps": 60.5222488991264,
+            "n": 14578
+          },
+          {
+            "age": 59,
+            "feature": "lag_64",
+            "mean_abs_mbps": 50.685913949510315,
+            "n": 14578
+          },
+          {
+            "age": 15,
+            "feature": "lag_20",
+            "mean_abs_mbps": 47.38919038101923,
+            "n": 14578
+          },
+          {
+            "age": 1,
+            "feature": "lag_6",
+            "mean_abs_mbps": 46.446027773746685,
+            "n": 14578
+          },
+          {
+            "age": 49,
+            "feature": "lag_54",
+            "mean_abs_mbps": 46.15981058355859,
+            "n": 14578
+          },
+          {
+            "age": 6,
+            "feature": "lag_11",
+            "mean_abs_mbps": 40.74993686408872,
+            "n": 14578
+          },
+          {
+            "age": 4,
+            "feature": "lag_9",
+            "mean_abs_mbps": 37.36175106750976,
+            "n": 14578
+          },
+          {
+            "age": 3,
+            "feature": "lag_8",
+            "mean_abs_mbps": 28.642013410604353,
+            "n": 14578
+          },
+          {
+            "age": 7,
+            "feature": "lag_12",
+            "mean_abs_mbps": 28.554863232755423,
+            "n": 14578
+          },
+          {
+            "age": 29,
+            "feature": "lag_34",
+            "mean_abs_mbps": 22.14022884885275,
+            "n": 14578
+          },
+          {
+            "age": 16,
+            "feature": "lag_21",
+            "mean_abs_mbps": 20.549648536488288,
+            "n": 14578
+          },
+          {
+            "age": 26,
+            "feature": "lag_31",
+            "mean_abs_mbps": 18.536508981511304,
+            "n": 14578
+          },
+          {
+            "age": 22,
+            "feature": "lag_27",
+            "mean_abs_mbps": 14.622092180895086,
+            "n": 14578
+          },
+          {
+            "age": 18,
+            "feature": "lag_23",
+            "mean_abs_mbps": 12.899805404459295,
+            "n": 14578
+          },
+          {
+            "age": 9,
+            "feature": "lag_14",
+            "mean_abs_mbps": 12.84936751341653,
+            "n": 14578
+          },
+          {
+            "age": 51,
+            "feature": "lag_56",
+            "mean_abs_mbps": 12.605973193750012,
+            "n": 14578
+          },
+          {
+            "age": 12,
+            "feature": "lag_17",
+            "mean_abs_mbps": 12.59036020823536,
+            "n": 14578
+          },
+          {
+            "age": 13,
+            "feature": "lag_18",
+            "mean_abs_mbps": 12.335586797210786,
+            "n": 14578
+          },
+          {
+            "age": 10,
+            "feature": "lag_15",
+            "mean_abs_mbps": 12.228017954285873,
+            "n": 14578
+          },
+          {
+            "age": 17,
+            "feature": "lag_22",
+            "mean_abs_mbps": 12.123743658447106,
+            "n": 14578
+          },
+          {
+            "age": 11,
+            "feature": "lag_16",
+            "mean_abs_mbps": 11.397664584875688,
+            "n": 14578
+          },
+          {
+            "age": 50,
+            "feature": "lag_55",
+            "mean_abs_mbps": 10.971667625866846,
+            "n": 14578
+          },
+          {
+            "age": 44,
+            "feature": "lag_49",
+            "mean_abs_mbps": 10.639119727217608,
+            "n": 14578
+          },
+          {
+            "age": 40,
+            "feature": "lag_45",
+            "mean_abs_mbps": 10.627682524097457,
+            "n": 14578
+          },
+          {
+            "age": 58,
+            "feature": "lag_63",
+            "mean_abs_mbps": 10.62504430143224,
+            "n": 14578
+          },
+          {
+            "age": 24,
+            "feature": "lag_29",
+            "mean_abs_mbps": 10.320504065022842,
+            "n": 14578
+          },
+          {
+            "age": 23,
+            "feature": "lag_28",
+            "mean_abs_mbps": 10.21078598231586,
+            "n": 14578
+          },
+          {
+            "age": 37,
+            "feature": "lag_42",
+            "mean_abs_mbps": 8.405060481397925,
+            "n": 14578
+          },
+          {
+            "age": 57,
+            "feature": "lag_62",
+            "mean_abs_mbps": 8.113597096217545,
+            "n": 14578
+          },
+          {
+            "age": 55,
+            "feature": "lag_60",
+            "mean_abs_mbps": 8.081026201497506,
+            "n": 14578
+          },
+          {
+            "age": 33,
+            "feature": "lag_38",
+            "mean_abs_mbps": 7.841754915396901,
+            "n": 14578
+          },
+          {
+            "age": 20,
+            "feature": "lag_25",
+            "mean_abs_mbps": 7.781256607451844,
+            "n": 14578
+          },
+          {
+            "age": 21,
+            "feature": "lag_26",
+            "mean_abs_mbps": 7.642348174234776,
+            "n": 14578
+          },
+          {
+            "age": 35,
+            "feature": "lag_40",
+            "mean_abs_mbps": 7.170700423551335,
+            "n": 14578
+          },
+          {
+            "age": 14,
+            "feature": "lag_19",
+            "mean_abs_mbps": 7.073938463039561,
+            "n": 14578
+          },
+          {
+            "age": 56,
+            "feature": "lag_61",
+            "mean_abs_mbps": 6.698361825738662,
+            "n": 14578
+          },
+          {
+            "age": 28,
+            "feature": "lag_33",
+            "mean_abs_mbps": 6.5756923217986465,
+            "n": 14578
+          },
+          {
+            "age": 38,
+            "feature": "lag_43",
+            "mean_abs_mbps": 6.453286096391187,
+            "n": 14578
+          },
+          {
+            "age": 52,
+            "feature": "lag_57",
+            "mean_abs_mbps": 6.442408441191562,
+            "n": 14578
+          },
+          {
+            "age": 47,
+            "feature": "lag_52",
+            "mean_abs_mbps": 6.438206571968581,
+            "n": 14578
+          },
+          {
+            "age": 41,
+            "feature": "lag_46",
+            "mean_abs_mbps": 5.385788398476552,
+            "n": 14578
+          },
+          {
+            "age": 39,
+            "feature": "lag_44",
+            "mean_abs_mbps": 5.33291325472496,
+            "n": 14578
+          },
+          {
+            "age": 48,
+            "feature": "lag_53",
+            "mean_abs_mbps": 5.325231259156569,
+            "n": 14578
+          },
+          {
+            "age": 34,
+            "feature": "lag_39",
+            "mean_abs_mbps": 5.22890213686659,
+            "n": 14578
+          },
+          {
+            "age": 27,
+            "feature": "lag_32",
+            "mean_abs_mbps": 4.98356429102889,
+            "n": 14578
+          },
+          {
+            "age": 19,
+            "feature": "lag_24",
+            "mean_abs_mbps": 4.936716122377962,
+            "n": 14578
+          },
+          {
+            "age": 30,
+            "feature": "lag_35",
+            "mean_abs_mbps": 4.540667467516213,
+            "n": 14578
+          },
+          {
+            "age": 53,
+            "feature": "lag_58",
+            "mean_abs_mbps": 3.8173834938994977,
+            "n": 14578
+          },
+          {
+            "age": 42,
+            "feature": "lag_47",
+            "mean_abs_mbps": 3.506998875190024,
+            "n": 14578
+          },
+          {
+            "age": 31,
+            "feature": "lag_36",
+            "mean_abs_mbps": 3.4639589277303466,
+            "n": 14578
+          },
+          {
+            "age": 45,
+            "feature": "lag_50",
+            "mean_abs_mbps": 2.907522690169782,
+            "n": 14578
+          },
+          {
+            "age": 32,
+            "feature": "lag_37",
+            "mean_abs_mbps": 2.656629307015355,
+            "n": 14578
+          },
+          {
+            "age": 36,
+            "feature": "lag_41",
+            "mean_abs_mbps": 2.5047875816438956,
+            "n": 14578
+          },
+          {
+            "age": 46,
+            "feature": "lag_51",
+            "mean_abs_mbps": 2.40779675514317,
+            "n": 14578
+          },
+          {
+            "age": 54,
+            "feature": "lag_59",
+            "mean_abs_mbps": 2.2072743866951403,
+            "n": 14578
+          },
+          {
+            "age": 43,
+            "feature": "lag_48",
+            "mean_abs_mbps": 1.585217113743283,
+            "n": 14578
+          }
+        ],
+        "low": [
+          {
+            "age": 0,
+            "feature": "lag_5",
+            "mean_abs_mbps": 583.9445296238328,
+            "n": 3469
+          },
+          {
+            "age": 5,
+            "feature": "lag_10",
+            "mean_abs_mbps": 159.6475522329155,
+            "n": 3469
+          },
+          {
+            "age": 8,
+            "feature": "lag_13",
+            "mean_abs_mbps": 128.57852398940278,
+            "n": 3469
+          },
+          {
+            "age": 25,
+            "feature": "lag_30",
+            "mean_abs_mbps": 97.50507384976794,
+            "n": 3469
+          },
+          {
+            "age": 49,
+            "feature": "lag_54",
+            "mean_abs_mbps": 63.70268195848638,
+            "n": 3469
+          },
+          {
+            "age": 15,
+            "feature": "lag_20",
+            "mean_abs_mbps": 59.01568924435692,
+            "n": 3469
+          },
+          {
+            "age": 7,
+            "feature": "lag_12",
+            "mean_abs_mbps": 45.4017601003218,
+            "n": 3469
+          },
+          {
+            "age": 4,
+            "feature": "lag_9",
+            "mean_abs_mbps": 43.965587757029546,
+            "n": 3469
+          },
+          {
+            "age": 12,
+            "feature": "lag_17",
+            "mean_abs_mbps": 33.59022479106796,
+            "n": 3469
+          },
+          {
+            "age": 59,
+            "feature": "lag_64",
+            "mean_abs_mbps": 28.46641147320751,
+            "n": 3469
+          },
+          {
+            "age": 29,
+            "feature": "lag_34",
+            "mean_abs_mbps": 28.265651110167735,
+            "n": 3469
+          },
+          {
+            "age": 26,
+            "feature": "lag_31",
+            "mean_abs_mbps": 25.68195588034077,
+            "n": 3469
+          },
+          {
+            "age": 22,
+            "feature": "lag_27",
+            "mean_abs_mbps": 23.270213874213184,
+            "n": 3469
+          },
+          {
+            "age": 3,
+            "feature": "lag_8",
+            "mean_abs_mbps": 20.943971321747053,
+            "n": 3469
+          },
+          {
+            "age": 16,
+            "feature": "lag_21",
+            "mean_abs_mbps": 19.46176501026962,
+            "n": 3469
+          },
+          {
+            "age": 1,
+            "feature": "lag_6",
+            "mean_abs_mbps": 18.519421510374762,
+            "n": 3469
+          },
+          {
+            "age": 18,
+            "feature": "lag_23",
+            "mean_abs_mbps": 16.229321492615195,
+            "n": 3469
+          },
+          {
+            "age": 2,
+            "feature": "lag_7",
+            "mean_abs_mbps": 15.05894884822257,
+            "n": 3469
+          },
+          {
+            "age": 24,
+            "feature": "lag_29",
+            "mean_abs_mbps": 14.417127692620396,
+            "n": 3469
+          },
+          {
+            "age": 51,
+            "feature": "lag_56",
+            "mean_abs_mbps": 14.279673113263488,
+            "n": 3469
+          },
+          {
+            "age": 11,
+            "feature": "lag_16",
+            "mean_abs_mbps": 13.518372000184078,
+            "n": 3469
+          },
+          {
+            "age": 9,
+            "feature": "lag_14",
+            "mean_abs_mbps": 13.278938921152875,
+            "n": 3469
+          },
+          {
+            "age": 58,
+            "feature": "lag_63",
+            "mean_abs_mbps": 13.071439100319344,
+            "n": 3469
+          },
+          {
+            "age": 13,
+            "feature": "lag_18",
+            "mean_abs_mbps": 11.756807337021339,
+            "n": 3469
+          },
+          {
+            "age": 28,
+            "feature": "lag_33",
+            "mean_abs_mbps": 11.557299919127903,
+            "n": 3469
+          },
+          {
+            "age": 10,
+            "feature": "lag_15",
+            "mean_abs_mbps": 11.542766104508422,
+            "n": 3469
+          },
+          {
+            "age": 17,
+            "feature": "lag_22",
+            "mean_abs_mbps": 11.446476827191152,
+            "n": 3469
+          },
+          {
+            "age": 35,
+            "feature": "lag_40",
+            "mean_abs_mbps": 9.743305185749056,
+            "n": 3469
+          },
+          {
+            "age": 55,
+            "feature": "lag_60",
+            "mean_abs_mbps": 9.20968895295626,
+            "n": 3469
+          },
+          {
+            "age": 6,
+            "feature": "lag_11",
+            "mean_abs_mbps": 8.915609427884814,
+            "n": 3469
+          },
+          {
+            "age": 37,
+            "feature": "lag_42",
+            "mean_abs_mbps": 8.77308455932873,
+            "n": 3469
+          },
+          {
+            "age": 47,
+            "feature": "lag_52",
+            "mean_abs_mbps": 8.375414689786412,
+            "n": 3469
+          },
+          {
+            "age": 21,
+            "feature": "lag_26",
+            "mean_abs_mbps": 7.749851802279692,
+            "n": 3469
+          },
+          {
+            "age": 44,
+            "feature": "lag_49",
+            "mean_abs_mbps": 7.472577210082964,
+            "n": 3469
+          },
+          {
+            "age": 19,
+            "feature": "lag_24",
+            "mean_abs_mbps": 6.4102245034350895,
+            "n": 3469
+          },
+          {
+            "age": 30,
+            "feature": "lag_35",
+            "mean_abs_mbps": 6.271039862267331,
+            "n": 3469
+          },
+          {
+            "age": 57,
+            "feature": "lag_62",
+            "mean_abs_mbps": 6.101927912556994,
+            "n": 3469
+          },
+          {
+            "age": 52,
+            "feature": "lag_57",
+            "mean_abs_mbps": 6.0247360111973185,
+            "n": 3469
+          },
+          {
+            "age": 34,
+            "feature": "lag_39",
+            "mean_abs_mbps": 5.529913312220062,
+            "n": 3469
+          },
+          {
+            "age": 20,
+            "feature": "lag_25",
+            "mean_abs_mbps": 5.226922406061397,
+            "n": 3469
+          },
+          {
+            "age": 23,
+            "feature": "lag_28",
+            "mean_abs_mbps": 5.105740105763881,
+            "n": 3469
+          },
+          {
+            "age": 48,
+            "feature": "lag_53",
+            "mean_abs_mbps": 5.0397986138417235,
+            "n": 3469
+          },
+          {
+            "age": 40,
+            "feature": "lag_45",
+            "mean_abs_mbps": 4.924013840304148,
+            "n": 3469
+          },
+          {
+            "age": 42,
+            "feature": "lag_47",
+            "mean_abs_mbps": 4.636338668600751,
+            "n": 3469
+          },
+          {
+            "age": 32,
+            "feature": "lag_37",
+            "mean_abs_mbps": 4.417370954489255,
+            "n": 3469
+          },
+          {
+            "age": 45,
+            "feature": "lag_50",
+            "mean_abs_mbps": 4.28626891454823,
+            "n": 3469
+          },
+          {
+            "age": 39,
+            "feature": "lag_44",
+            "mean_abs_mbps": 4.0096277247209064,
+            "n": 3469
+          },
+          {
+            "age": 14,
+            "feature": "lag_19",
+            "mean_abs_mbps": 3.992415494432914,
+            "n": 3469
+          },
+          {
+            "age": 50,
+            "feature": "lag_55",
+            "mean_abs_mbps": 3.7625962936599424,
+            "n": 3469
+          },
+          {
+            "age": 38,
+            "feature": "lag_43",
+            "mean_abs_mbps": 3.5468502424576265,
+            "n": 3469
+          },
+          {
+            "age": 33,
+            "feature": "lag_38",
+            "mean_abs_mbps": 3.5390651442623855,
+            "n": 3469
+          },
+          {
+            "age": 36,
+            "feature": "lag_41",
+            "mean_abs_mbps": 2.8961429804387406,
+            "n": 3469
+          },
+          {
+            "age": 46,
+            "feature": "lag_51",
+            "mean_abs_mbps": 2.7933548613738415,
+            "n": 3469
+          },
+          {
+            "age": 31,
+            "feature": "lag_36",
+            "mean_abs_mbps": 2.525325488106907,
+            "n": 3469
+          },
+          {
+            "age": 56,
+            "feature": "lag_61",
+            "mean_abs_mbps": 2.469495869893769,
+            "n": 3469
+          },
+          {
+            "age": 41,
+            "feature": "lag_46",
+            "mean_abs_mbps": 1.8956694458636814,
+            "n": 3469
+          },
+          {
+            "age": 27,
+            "feature": "lag_32",
+            "mean_abs_mbps": 1.884746701186794,
+            "n": 3469
+          },
+          {
+            "age": 43,
+            "feature": "lag_48",
+            "mean_abs_mbps": 1.7100232875752635,
+            "n": 3469
+          },
+          {
+            "age": 53,
+            "feature": "lag_58",
+            "mean_abs_mbps": 1.650251654889268,
+            "n": 3469
+          },
+          {
+            "age": 54,
+            "feature": "lag_59",
+            "mean_abs_mbps": 0.8345931289097825,
+            "n": 3469
+          }
+        ],
+        "middle": [
+          {
+            "age": 0,
+            "feature": "lag_5",
+            "mean_abs_mbps": 324.9316555617387,
+            "n": 8365
+          },
+          {
+            "age": 5,
+            "feature": "lag_10",
+            "mean_abs_mbps": 120.17802253146041,
+            "n": 8365
+          },
+          {
+            "age": 8,
+            "feature": "lag_13",
+            "mean_abs_mbps": 68.16220627075147,
+            "n": 8365
+          },
+          {
+            "age": 49,
+            "feature": "lag_54",
+            "mean_abs_mbps": 49.59667384648352,
+            "n": 8365
+          },
+          {
+            "age": 15,
+            "feature": "lag_20",
+            "mean_abs_mbps": 46.34552338408162,
+            "n": 8365
+          },
+          {
+            "age": 25,
+            "feature": "lag_30",
+            "mean_abs_mbps": 43.916408284256114,
+            "n": 8365
+          },
+          {
+            "age": 2,
+            "feature": "lag_7",
+            "mean_abs_mbps": 43.14265303752973,
+            "n": 8365
+          },
+          {
+            "age": 59,
+            "feature": "lag_64",
+            "mean_abs_mbps": 39.04685234204786,
+            "n": 8365
+          },
+          {
+            "age": 6,
+            "feature": "lag_11",
+            "mean_abs_mbps": 35.202277652752954,
+            "n": 8365
+          },
+          {
+            "age": 4,
+            "feature": "lag_9",
+            "mean_abs_mbps": 29.41103416308315,
+            "n": 8365
+          },
+          {
+            "age": 29,
+            "feature": "lag_34",
+            "mean_abs_mbps": 23.9545072544925,
+            "n": 8365
+          },
+          {
+            "age": 1,
+            "feature": "lag_6",
+            "mean_abs_mbps": 20.04486772263544,
+            "n": 8365
+          },
+          {
+            "age": 3,
+            "feature": "lag_8",
+            "mean_abs_mbps": 19.739902963902125,
+            "n": 8365
+          },
+          {
+            "age": 16,
+            "feature": "lag_21",
+            "mean_abs_mbps": 19.202653591184294,
+            "n": 8365
+          },
+          {
+            "age": 26,
+            "feature": "lag_31",
+            "mean_abs_mbps": 15.322648802116397,
+            "n": 8365
+          },
+          {
+            "age": 13,
+            "feature": "lag_18",
+            "mean_abs_mbps": 15.031500731609,
+            "n": 8365
+          },
+          {
+            "age": 51,
+            "feature": "lag_56",
+            "mean_abs_mbps": 14.511233514248524,
+            "n": 8365
+          },
+          {
+            "age": 17,
+            "feature": "lag_22",
+            "mean_abs_mbps": 13.393613882123248,
+            "n": 8365
+          },
+          {
+            "age": 22,
+            "feature": "lag_27",
+            "mean_abs_mbps": 12.930780751741331,
+            "n": 8365
+          },
+          {
+            "age": 10,
+            "feature": "lag_15",
+            "mean_abs_mbps": 12.310889649740767,
+            "n": 8365
+          },
+          {
+            "age": 7,
+            "feature": "lag_12",
+            "mean_abs_mbps": 11.739303017964,
+            "n": 8365
+          },
+          {
+            "age": 9,
+            "feature": "lag_14",
+            "mean_abs_mbps": 10.90449200013549,
+            "n": 8365
+          },
+          {
+            "age": 18,
+            "feature": "lag_23",
+            "mean_abs_mbps": 10.81166513694035,
+            "n": 8365
+          },
+          {
+            "age": 11,
+            "feature": "lag_16",
+            "mean_abs_mbps": 10.137950537302984,
+            "n": 8365
+          },
+          {
+            "age": 44,
+            "feature": "lag_49",
+            "mean_abs_mbps": 10.096203629575887,
+            "n": 8365
+          },
+          {
+            "age": 24,
+            "feature": "lag_29",
+            "mean_abs_mbps": 10.085809535509531,
+            "n": 8365
+          },
+          {
+            "age": 23,
+            "feature": "lag_28",
+            "mean_abs_mbps": 9.350807214121613,
+            "n": 8365
+          },
+          {
+            "age": 58,
+            "feature": "lag_63",
+            "mean_abs_mbps": 9.341021613615803,
+            "n": 8365
+          },
+          {
+            "age": 57,
+            "feature": "lag_62",
+            "mean_abs_mbps": 9.17165712226189,
+            "n": 8365
+          },
+          {
+            "age": 37,
+            "feature": "lag_42",
+            "mean_abs_mbps": 8.512272889709608,
+            "n": 8365
+          },
+          {
+            "age": 55,
+            "feature": "lag_60",
+            "mean_abs_mbps": 8.394552677344738,
+            "n": 8365
+          },
+          {
+            "age": 47,
+            "feature": "lag_52",
+            "mean_abs_mbps": 6.649418392270643,
+            "n": 8365
+          },
+          {
+            "age": 12,
+            "feature": "lag_17",
+            "mean_abs_mbps": 6.602220359223172,
+            "n": 8365
+          },
+          {
+            "age": 50,
+            "feature": "lag_55",
+            "mean_abs_mbps": 6.556954406749165,
+            "n": 8365
+          },
+          {
+            "age": 27,
+            "feature": "lag_32",
+            "mean_abs_mbps": 6.306718697778778,
+            "n": 8365
+          },
+          {
+            "age": 35,
+            "feature": "lag_40",
+            "mean_abs_mbps": 6.26856190875235,
+            "n": 8365
+          },
+          {
+            "age": 52,
+            "feature": "lag_57",
+            "mean_abs_mbps": 6.217737159589434,
+            "n": 8365
+          },
+          {
+            "age": 21,
+            "feature": "lag_26",
+            "mean_abs_mbps": 6.056227506730244,
+            "n": 8365
+          },
+          {
+            "age": 56,
+            "feature": "lag_61",
+            "mean_abs_mbps": 5.874146037591979,
+            "n": 8365
+          },
+          {
+            "age": 38,
+            "feature": "lag_43",
+            "mean_abs_mbps": 5.2896271087602225,
+            "n": 8365
+          },
+          {
+            "age": 20,
+            "feature": "lag_25",
+            "mean_abs_mbps": 5.174095606133055,
+            "n": 8365
+          },
+          {
+            "age": 34,
+            "feature": "lag_39",
+            "mean_abs_mbps": 4.966325622194853,
+            "n": 8365
+          },
+          {
+            "age": 19,
+            "feature": "lag_24",
+            "mean_abs_mbps": 4.488771492840713,
+            "n": 8365
+          },
+          {
+            "age": 48,
+            "feature": "lag_53",
+            "mean_abs_mbps": 4.4548426696706676,
+            "n": 8365
+          },
+          {
+            "age": 14,
+            "feature": "lag_19",
+            "mean_abs_mbps": 4.409669276573058,
+            "n": 8365
+          },
+          {
+            "age": 28,
+            "feature": "lag_33",
+            "mean_abs_mbps": 3.905360673730486,
+            "n": 8365
+          },
+          {
+            "age": 41,
+            "feature": "lag_46",
+            "mean_abs_mbps": 3.526228708417132,
+            "n": 8365
+          },
+          {
+            "age": 30,
+            "feature": "lag_35",
+            "mean_abs_mbps": 3.5213608099919234,
+            "n": 8365
+          },
+          {
+            "age": 31,
+            "feature": "lag_36",
+            "mean_abs_mbps": 3.1455763391985627,
+            "n": 8365
+          },
+          {
+            "age": 33,
+            "feature": "lag_38",
+            "mean_abs_mbps": 3.1226273805098983,
+            "n": 8365
+          },
+          {
+            "age": 42,
+            "feature": "lag_47",
+            "mean_abs_mbps": 2.9470767599100207,
+            "n": 8365
+          },
+          {
+            "age": 53,
+            "feature": "lag_58",
+            "mean_abs_mbps": 2.6304780574487627,
+            "n": 8365
+          },
+          {
+            "age": 32,
+            "feature": "lag_37",
+            "mean_abs_mbps": 2.2082274854147568,
+            "n": 8365
+          },
+          {
+            "age": 40,
+            "feature": "lag_45",
+            "mean_abs_mbps": 2.1057818966230197,
+            "n": 8365
+          },
+          {
+            "age": 36,
+            "feature": "lag_41",
+            "mean_abs_mbps": 2.090635788335826,
+            "n": 8365
+          },
+          {
+            "age": 46,
+            "feature": "lag_51",
+            "mean_abs_mbps": 2.042859668786333,
+            "n": 8365
+          },
+          {
+            "age": 45,
+            "feature": "lag_50",
+            "mean_abs_mbps": 1.8608374841356492,
+            "n": 8365
+          },
+          {
+            "age": 54,
+            "feature": "lag_59",
+            "mean_abs_mbps": 1.8594185543322832,
+            "n": 8365
+          },
+          {
+            "age": 39,
+            "feature": "lag_44",
+            "mean_abs_mbps": 1.697918523788548,
+            "n": 8365
+          },
+          {
+            "age": 43,
+            "feature": "lag_48",
+            "mean_abs_mbps": 0.9998760270195286,
+            "n": 8365
+          }
+        ],
+        "high": [
+          {
+            "age": 0,
+            "feature": "lag_5",
+            "mean_abs_mbps": 1281.1756131141597,
+            "n": 2744
+          },
+          {
+            "age": 5,
+            "feature": "lag_10",
+            "mean_abs_mbps": 282.7379215208504,
+            "n": 2744
+          },
+          {
+            "age": 2,
+            "feature": "lag_7",
+            "mean_abs_mbps": 207.69236805626673,
+            "n": 2744
+          },
+          {
+            "age": 1,
+            "feature": "lag_6",
+            "mean_abs_mbps": 162.2343298711165,
+            "n": 2744
+          },
+          {
+            "age": 59,
+            "feature": "lag_64",
+            "mean_abs_mbps": 114.25741702411595,
+            "n": 2744
+          },
+          {
+            "age": 6,
+            "feature": "lag_11",
+            "mean_abs_mbps": 97.90717125877347,
+            "n": 2744
+          },
+          {
+            "age": 3,
+            "feature": "lag_8",
+            "mean_abs_mbps": 65.51178815291853,
+            "n": 2744
+          },
+          {
+            "age": 25,
+            "feature": "lag_30",
+            "mean_abs_mbps": 64.39048395365064,
+            "n": 2744
+          },
+          {
+            "age": 7,
+            "feature": "lag_12",
+            "mean_abs_mbps": 58.518520653725716,
+            "n": 2744
+          },
+          {
+            "age": 4,
+            "feature": "lag_9",
+            "mean_abs_mbps": 53.25061310453031,
+            "n": 2744
+          },
+          {
+            "age": 40,
+            "feature": "lag_45",
+            "mean_abs_mbps": 43.81708682909114,
+            "n": 2744
+          },
+          {
+            "age": 15,
+            "feature": "lag_20",
+            "mean_abs_mbps": 35.872408264570495,
+            "n": 2744
+          },
+          {
+            "age": 50,
+            "feature": "lag_55",
+            "mean_abs_mbps": 33.543586186123825,
+            "n": 2744
+          },
+          {
+            "age": 33,
+            "feature": "lag_38",
+            "mean_abs_mbps": 27.667386345934588,
+            "n": 2744
+          },
+          {
+            "age": 16,
+            "feature": "lag_21",
+            "mean_abs_mbps": 26.0312377019112,
+            "n": 2744
+          },
+          {
+            "age": 8,
+            "feature": "lag_13",
+            "mean_abs_mbps": 24.00160718202603,
+            "n": 2744
+          },
+          {
+            "age": 26,
+            "feature": "lag_31",
+            "mean_abs_mbps": 19.300497723712095,
+            "n": 2744
+          },
+          {
+            "age": 23,
+            "feature": "lag_28",
+            "mean_abs_mbps": 19.286269415881343,
+            "n": 2744
+          },
+          {
+            "age": 14,
+            "feature": "lag_19",
+            "mean_abs_mbps": 19.09158238537512,
+            "n": 2744
+          },
+          {
+            "age": 20,
+            "feature": "lag_25",
+            "mean_abs_mbps": 18.958329173288263,
+            "n": 2744
+          },
+          {
+            "age": 9,
+            "feature": "lag_14",
+            "mean_abs_mbps": 18.235191294450974,
+            "n": 2744
+          },
+          {
+            "age": 39,
+            "feature": "lag_44",
+            "mean_abs_mbps": 18.08699795875818,
+            "n": 2744
+          },
+          {
+            "age": 44,
+            "feature": "lag_49",
+            "mean_abs_mbps": 16.297366501529954,
+            "n": 2744
+          },
+          {
+            "age": 41,
+            "feature": "lag_46",
+            "mean_abs_mbps": 15.466852339424475,
+            "n": 2744
+          },
+          {
+            "age": 18,
+            "feature": "lag_23",
+            "mean_abs_mbps": 15.056220137689307,
+            "n": 2744
+          },
+          {
+            "age": 56,
+            "feature": "lag_61",
+            "mean_abs_mbps": 14.55714501403055,
+            "n": 2744
+          },
+          {
+            "age": 38,
+            "feature": "lag_43",
+            "mean_abs_mbps": 13.67501838823832,
+            "n": 2744
+          },
+          {
+            "age": 49,
+            "feature": "lag_54",
+            "mean_abs_mbps": 13.5047151046987,
+            "n": 2744
+          },
+          {
+            "age": 10,
+            "feature": "lag_15",
+            "mean_abs_mbps": 12.841690306471655,
+            "n": 2744
+          },
+          {
+            "age": 11,
+            "feature": "lag_16",
+            "mean_abs_mbps": 12.556838777383284,
+            "n": 2744
+          },
+          {
+            "age": 21,
+            "feature": "lag_26",
+            "mean_abs_mbps": 12.34168100877836,
+            "n": 2744
+          },
+          {
+            "age": 58,
+            "feature": "lag_63",
+            "mean_abs_mbps": 11.446584471346641,
+            "n": 2744
+          },
+          {
+            "age": 53,
+            "feature": "lag_58",
+            "mean_abs_mbps": 10.175344253898363,
+            "n": 2744
+          },
+          {
+            "age": 17,
+            "feature": "lag_22",
+            "mean_abs_mbps": 9.10879257119345,
+            "n": 2744
+          },
+          {
+            "age": 29,
+            "feature": "lag_34",
+            "mean_abs_mbps": 8.8656192687951,
+            "n": 2744
+          },
+          {
+            "age": 22,
+            "feature": "lag_27",
+            "mean_abs_mbps": 8.844936915133664,
+            "n": 2744
+          },
+          {
+            "age": 28,
+            "feature": "lag_33",
+            "mean_abs_mbps": 8.418304377540256,
+            "n": 2744
+          },
+          {
+            "age": 48,
+            "feature": "lag_53",
+            "mean_abs_mbps": 8.339431841389354,
+            "n": 2744
+          },
+          {
+            "age": 52,
+            "feature": "lag_57",
+            "mean_abs_mbps": 7.65533880935914,
+            "n": 2744
+          },
+          {
+            "age": 37,
+            "feature": "lag_42",
+            "mean_abs_mbps": 7.612965976343553,
+            "n": 2744
+          },
+          {
+            "age": 57,
+            "feature": "lag_62",
+            "mean_abs_mbps": 7.431311484066493,
+            "n": 2744
+          },
+          {
+            "age": 35,
+            "feature": "lag_40",
+            "mean_abs_mbps": 6.668522127716647,
+            "n": 2744
+          },
+          {
+            "age": 24,
+            "feature": "lag_29",
+            "mean_abs_mbps": 5.856959012268809,
+            "n": 2744
+          },
+          {
+            "age": 55,
+            "feature": "lag_60",
+            "mean_abs_mbps": 5.698380408759715,
+            "n": 2744
+          },
+          {
+            "age": 34,
+            "feature": "lag_39",
+            "mean_abs_mbps": 5.648816414537101,
+            "n": 2744
+          },
+          {
+            "age": 31,
+            "feature": "lag_36",
+            "mean_abs_mbps": 5.6211709376144885,
+            "n": 2744
+          },
+          {
+            "age": 30,
+            "feature": "lag_35",
+            "mean_abs_mbps": 5.4604336310727195,
+            "n": 2744
+          },
+          {
+            "age": 54,
+            "feature": "lag_59",
+            "mean_abs_mbps": 5.003063497836797,
+            "n": 2744
+          },
+          {
+            "age": 27,
+            "feature": "lag_32",
+            "mean_abs_mbps": 4.867533535452875,
+            "n": 2744
+          },
+          {
+            "age": 13,
+            "feature": "lag_18",
+            "mean_abs_mbps": 4.848876114323078,
+            "n": 2744
+          },
+          {
+            "age": 51,
+            "feature": "lag_56",
+            "mean_abs_mbps": 4.681932522553839,
+            "n": 2744
+          },
+          {
+            "age": 19,
+            "feature": "lag_24",
+            "mean_abs_mbps": 4.439433415450815,
+            "n": 2744
+          },
+          {
+            "age": 45,
+            "feature": "lag_50",
+            "mean_abs_mbps": 4.355281835981256,
+            "n": 2744
+          },
+          {
+            "age": 12,
+            "feature": "lag_17",
+            "mean_abs_mbps": 4.296723035910525,
+            "n": 2744
+          },
+          {
+            "age": 42,
+            "feature": "lag_47",
+            "mean_abs_mbps": 3.786178449160656,
+            "n": 2744
+          },
+          {
+            "age": 47,
+            "feature": "lag_52",
+            "mean_abs_mbps": 3.3452904504172656,
+            "n": 2744
+          },
+          {
+            "age": 36,
+            "feature": "lag_41",
+            "mean_abs_mbps": 3.2725601299684874,
+            "n": 2744
+          },
+          {
+            "age": 43,
+            "feature": "lag_48",
+            "mean_abs_mbps": 3.2118299320454198,
+            "n": 2744
+          },
+          {
+            "age": 46,
+            "feature": "lag_51",
+            "mean_abs_mbps": 3.032868787526824,
+            "n": 2744
+          },
+          {
+            "age": 32,
+            "feature": "lag_37",
+            "mean_abs_mbps": 1.7976163560685798,
+            "n": 2744
+          }
+        ]
+      }
+    },
+    {
+      "horizon_minutes": 15,
+      "models": [
+        {
+          "id": "xgboost",
+          "name": "XGBoost",
+          "mae": 384.0825344234848,
+          "rmse": 530.1583591259166,
+          "smape_pct": 8.49973145755464,
+          "runs": 1,
+          "p50_ms": 0.2404000006208662,
+          "p95_ms": 0.3660400008811848,
+          "batch_s": 0.0359456000005593,
+          "batch_peak_mib": 480.32421875,
+          "file_bytes": 850780.0
+        },
+        {
+          "id": "ridge",
+          "name": "Ridge",
+          "mae": 401.8274233426954,
+          "rmse": 554.8603532704761,
+          "smape_pct": 8.958699198238385,
+          "runs": 1,
+          "p50_ms": 0.004000001354143,
+          "p95_ms": 0.0068449995524133,
+          "batch_s": 0.0029638999985763,
+          "batch_peak_mib": 481.0625,
+          "file_bytes": 2426.0
+        },
+        {
+          "id": "raw_gru",
+          "name": "Raw GRU",
+          "mae": 428.9605954573937,
+          "rmse": 591.7660932432159,
+          "smape_pct": 9.55282848970739,
+          "runs": 5,
+          "p50_ms": 1.950649999344023,
+          "p95_ms": 3.4699849979006085,
+          "batch_s": 0.507708699999057,
+          "batch_peak_mib": 364.90234375,
+          "file_bytes": 6006.0
+        },
+        {
+          "id": "raw_lstm",
+          "name": "Raw LSTM",
+          "mae": 432.0315782939012,
+          "rmse": 596.6803876813489,
+          "smape_pct": 9.646176594504812,
+          "runs": 5,
+          "p50_ms": 1.7785999989428092,
+          "p95_ms": 2.315009997982997,
+          "batch_s": 0.1981347000000823,
+          "batch_peak_mib": 365.3203125,
+          "file_bytes": 6789.0
+        },
+        {
+          "id": "vmd_gru",
+          "name": "Revised VMD-GRU",
+          "mae": 432.64025936461286,
+          "rmse": 598.8462904486248,
+          "smape_pct": 9.654401966354722,
+          "runs": 5,
+          "p50_ms": 4.637500000171713,
+          "p95_ms": 10.051765001662716,
+          "batch_s": 6.692541600001277,
+          "batch_peak_mib": 371.69140625,
+          "file_bytes": 6454.0
+        },
+        {
+          "id": "haar_gru",
+          "name": "Haar GRU",
+          "mae": 433.06345219483194,
+          "rmse": 596.8944911551323,
+          "smape_pct": 9.609491567813738,
+          "runs": 5,
+          "p50_ms": 2.150850001271465,
+          "p95_ms": 3.0563250014893124,
+          "batch_s": 0.5097654000019247,
+          "batch_peak_mib": 363.01171875,
+          "file_bytes": 6277.0
+        },
+        {
+          "id": "haar_lstm",
+          "name": "Haar LSTM",
+          "mae": 436.29645343952586,
+          "rmse": 598.677217602303,
+          "smape_pct": 9.692993680925351,
+          "runs": 5,
+          "p50_ms": 1.9936499993491448,
+          "p95_ms": 2.572590001000207,
+          "batch_s": 0.2879457999988517,
+          "batch_peak_mib": 363.01171875,
+          "file_bytes": 7188.0
+        },
+        {
+          "id": "vmd_lstm",
+          "name": "Revised VMD-LSTM",
+          "mae": 440.34660620960824,
+          "rmse": 605.7709001541923,
+          "smape_pct": 9.757876786024147,
+          "runs": 5,
+          "p50_ms": 5.37850000000617,
+          "p95_ms": 10.674565000408617,
+          "batch_s": 6.523072600000887,
+          "batch_peak_mib": 371.69140625,
+          "file_bytes": 7365.0
+        },
+        {
+          "id": "persistence",
+          "name": "Persistence",
+          "mae": 447.93334160931505,
+          "rmse": 621.0325722237087,
+          "smape_pct": 9.957825102229947,
+          "runs": 1
+        },
+        {
+          "id": "daily",
+          "name": "Daily naive",
+          "mae": 1472.2334235035398,
+          "rmse": 2473.48278397188,
+          "smape_pct": 26.136124608527574,
+          "runs": 1
+        }
+      ],
+      "shap": {
+        "all": [
+          {
+            "age": 0,
+            "feature": "lag_15",
+            "mean_abs_mbps": 626.5269503530295,
+            "n": 14578
+          },
+          {
+            "age": 5,
+            "feature": "lag_20",
+            "mean_abs_mbps": 148.04345259656864,
+            "n": 14578
+          },
+          {
+            "age": 4,
+            "feature": "lag_19",
+            "mean_abs_mbps": 124.9090842788078,
+            "n": 14578
+          },
+          {
+            "age": 59,
+            "feature": "lag_74",
+            "mean_abs_mbps": 94.50384942032775,
+            "n": 14578
+          },
+          {
+            "age": 15,
+            "feature": "lag_30",
+            "mean_abs_mbps": 66.42229762140931,
+            "n": 14578
+          },
+          {
+            "age": 6,
+            "feature": "lag_21",
+            "mean_abs_mbps": 50.4282313785686,
+            "n": 14578
+          },
+          {
+            "age": 2,
+            "feature": "lag_17",
+            "mean_abs_mbps": 44.901582882158245,
+            "n": 14578
+          },
+          {
+            "age": 25,
+            "feature": "lag_40",
+            "mean_abs_mbps": 44.71695132080314,
+            "n": 14578
+          },
+          {
+            "age": 8,
+            "feature": "lag_23",
+            "mean_abs_mbps": 34.09338618639337,
+            "n": 14578
+          },
+          {
+            "age": 39,
+            "feature": "lag_54",
+            "mean_abs_mbps": 33.258698100437066,
+            "n": 14578
+          },
+          {
+            "age": 17,
+            "feature": "lag_32",
+            "mean_abs_mbps": 29.549889123519186,
+            "n": 14578
+          },
+          {
+            "age": 56,
+            "feature": "lag_71",
+            "mean_abs_mbps": 26.755188185378195,
+            "n": 14578
+          },
+          {
+            "age": 3,
+            "feature": "lag_18",
+            "mean_abs_mbps": 26.66345535139319,
+            "n": 14578
+          },
+          {
+            "age": 26,
+            "feature": "lag_41",
+            "mean_abs_mbps": 26.473705929458053,
+            "n": 14578
+          },
+          {
+            "age": 58,
+            "feature": "lag_73",
+            "mean_abs_mbps": 25.150347058626913,
+            "n": 14578
+          },
+          {
+            "age": 57,
+            "feature": "lag_72",
+            "mean_abs_mbps": 24.84787388318622,
+            "n": 14578
+          },
+          {
+            "age": 51,
+            "feature": "lag_66",
+            "mean_abs_mbps": 24.22278177378492,
+            "n": 14578
+          },
+          {
+            "age": 7,
+            "feature": "lag_22",
+            "mean_abs_mbps": 23.548012173815483,
+            "n": 14578
+          },
+          {
+            "age": 22,
+            "feature": "lag_37",
+            "mean_abs_mbps": 21.719800115242524,
+            "n": 14578
+          },
+          {
+            "age": 34,
+            "feature": "lag_49",
+            "mean_abs_mbps": 21.504747048788012,
+            "n": 14578
+          },
+          {
+            "age": 16,
+            "feature": "lag_31",
+            "mean_abs_mbps": 20.96442980320335,
+            "n": 14578
+          },
+          {
+            "age": 13,
+            "feature": "lag_28",
+            "mean_abs_mbps": 19.49272183316243,
+            "n": 14578
+          },
+          {
+            "age": 35,
+            "feature": "lag_50",
+            "mean_abs_mbps": 19.32456930433711,
+            "n": 14578
+          },
+          {
+            "age": 50,
+            "feature": "lag_65",
+            "mean_abs_mbps": 18.593797054587426,
+            "n": 14578
+          },
+          {
+            "age": 9,
+            "feature": "lag_24",
+            "mean_abs_mbps": 17.834167562946952,
+            "n": 14578
+          },
+          {
+            "age": 11,
+            "feature": "lag_26",
+            "mean_abs_mbps": 16.51668269416714,
+            "n": 14578
+          },
+          {
+            "age": 12,
+            "feature": "lag_27",
+            "mean_abs_mbps": 16.18583958774615,
+            "n": 14578
+          },
+          {
+            "age": 1,
+            "feature": "lag_16",
+            "mean_abs_mbps": 15.715570226991721,
+            "n": 14578
+          },
+          {
+            "age": 14,
+            "feature": "lag_29",
+            "mean_abs_mbps": 15.162421648339516,
+            "n": 14578
+          },
+          {
+            "age": 28,
+            "feature": "lag_43",
+            "mean_abs_mbps": 14.963449076979723,
+            "n": 14578
+          },
+          {
+            "age": 31,
+            "feature": "lag_46",
+            "mean_abs_mbps": 14.844126805690708,
+            "n": 14578
+          },
+          {
+            "age": 27,
+            "feature": "lag_42",
+            "mean_abs_mbps": 14.644770612884228,
+            "n": 14578
+          },
+          {
+            "age": 54,
+            "feature": "lag_69",
+            "mean_abs_mbps": 14.56262139444951,
+            "n": 14578
+          },
+          {
+            "age": 55,
+            "feature": "lag_70",
+            "mean_abs_mbps": 14.247925622877956,
+            "n": 14578
+          },
+          {
+            "age": 45,
+            "feature": "lag_60",
+            "mean_abs_mbps": 12.887101150117942,
+            "n": 14578
+          },
+          {
+            "age": 10,
+            "feature": "lag_25",
+            "mean_abs_mbps": 11.642860082878672,
+            "n": 14578
+          },
+          {
+            "age": 33,
+            "feature": "lag_48",
+            "mean_abs_mbps": 11.30595989360072,
+            "n": 14578
+          },
+          {
+            "age": 41,
+            "feature": "lag_56",
+            "mean_abs_mbps": 11.246422982903628,
+            "n": 14578
+          },
+          {
+            "age": 23,
+            "feature": "lag_38",
+            "mean_abs_mbps": 10.8246130214043,
+            "n": 14578
+          },
+          {
+            "age": 19,
+            "feature": "lag_34",
+            "mean_abs_mbps": 9.521872678252354,
+            "n": 14578
+          },
+          {
+            "age": 29,
+            "feature": "lag_44",
+            "mean_abs_mbps": 9.134268506080812,
+            "n": 14578
+          },
+          {
+            "age": 24,
+            "feature": "lag_39",
+            "mean_abs_mbps": 8.907298294404196,
+            "n": 14578
+          },
+          {
+            "age": 30,
+            "feature": "lag_45",
+            "mean_abs_mbps": 8.702399346028198,
+            "n": 14578
+          },
+          {
+            "age": 52,
+            "feature": "lag_67",
+            "mean_abs_mbps": 8.295489909720724,
+            "n": 14578
+          },
+          {
+            "age": 36,
+            "feature": "lag_51",
+            "mean_abs_mbps": 7.9088309334106714,
+            "n": 14578
+          },
+          {
+            "age": 18,
+            "feature": "lag_33",
+            "mean_abs_mbps": 7.625238332431189,
+            "n": 14578
+          },
+          {
+            "age": 48,
+            "feature": "lag_63",
+            "mean_abs_mbps": 7.4602796330767935,
+            "n": 14578
+          },
+          {
+            "age": 37,
+            "feature": "lag_52",
+            "mean_abs_mbps": 7.328776945071882,
+            "n": 14578
+          },
+          {
+            "age": 21,
+            "feature": "lag_36",
+            "mean_abs_mbps": 6.7017318300421405,
+            "n": 14578
+          },
+          {
+            "age": 38,
+            "feature": "lag_53",
+            "mean_abs_mbps": 5.993263058115813,
+            "n": 14578
+          },
+          {
+            "age": 47,
+            "feature": "lag_62",
+            "mean_abs_mbps": 5.876218427528687,
+            "n": 14578
+          },
+          {
+            "age": 20,
+            "feature": "lag_35",
+            "mean_abs_mbps": 5.1900277749620205,
+            "n": 14578
+          },
+          {
+            "age": 53,
+            "feature": "lag_68",
+            "mean_abs_mbps": 5.169459688867622,
+            "n": 14578
+          },
+          {
+            "age": 32,
+            "feature": "lag_47",
+            "mean_abs_mbps": 5.0939060517492605,
+            "n": 14578
+          },
+          {
+            "age": 46,
+            "feature": "lag_61",
+            "mean_abs_mbps": 4.8835949712542295,
+            "n": 14578
+          },
+          {
+            "age": 40,
+            "feature": "lag_55",
+            "mean_abs_mbps": 4.754424895544363,
+            "n": 14578
+          },
+          {
+            "age": 42,
+            "feature": "lag_57",
+            "mean_abs_mbps": 4.228546175779155,
+            "n": 14578
+          },
+          {
+            "age": 43,
+            "feature": "lag_58",
+            "mean_abs_mbps": 3.791310802623778,
+            "n": 14578
+          },
+          {
+            "age": 44,
+            "feature": "lag_59",
+            "mean_abs_mbps": 3.0119950130133635,
+            "n": 14578
+          },
+          {
+            "age": 49,
+            "feature": "lag_64",
+            "mean_abs_mbps": 2.8405849437711925,
+            "n": 14578
+          }
+        ],
+        "low": [
+          {
+            "age": 0,
+            "feature": "lag_15",
+            "mean_abs_mbps": 311.8139576212212,
+            "n": 3467
+          },
+          {
+            "age": 59,
+            "feature": "lag_74",
+            "mean_abs_mbps": 101.93239224566948,
+            "n": 3467
+          },
+          {
+            "age": 5,
+            "feature": "lag_20",
+            "mean_abs_mbps": 93.05055817204385,
+            "n": 3467
+          },
+          {
+            "age": 15,
+            "feature": "lag_30",
+            "mean_abs_mbps": 81.84749964809671,
+            "n": 3467
+          },
+          {
+            "age": 25,
+            "feature": "lag_40",
+            "mean_abs_mbps": 45.33859462259412,
+            "n": 3467
+          },
+          {
+            "age": 56,
+            "feature": "lag_71",
+            "mean_abs_mbps": 44.47634336396188,
+            "n": 3467
+          },
+          {
+            "age": 6,
+            "feature": "lag_21",
+            "mean_abs_mbps": 41.1912941866661,
+            "n": 3467
+          },
+          {
+            "age": 39,
+            "feature": "lag_54",
+            "mean_abs_mbps": 40.66833601941421,
+            "n": 3467
+          },
+          {
+            "age": 7,
+            "feature": "lag_22",
+            "mean_abs_mbps": 37.80823841709928,
+            "n": 3467
+          },
+          {
+            "age": 2,
+            "feature": "lag_17",
+            "mean_abs_mbps": 36.353114076425065,
+            "n": 3467
+          },
+          {
+            "age": 4,
+            "feature": "lag_19",
+            "mean_abs_mbps": 32.8927486687082,
+            "n": 3467
+          },
+          {
+            "age": 26,
+            "feature": "lag_41",
+            "mean_abs_mbps": 32.217750010037925,
+            "n": 3467
+          },
+          {
+            "age": 22,
+            "feature": "lag_37",
+            "mean_abs_mbps": 31.84202547836001,
+            "n": 3467
+          },
+          {
+            "age": 51,
+            "feature": "lag_66",
+            "mean_abs_mbps": 28.800589105118103,
+            "n": 3467
+          },
+          {
+            "age": 35,
+            "feature": "lag_50",
+            "mean_abs_mbps": 27.298539430083547,
+            "n": 3467
+          },
+          {
+            "age": 58,
+            "feature": "lag_73",
+            "mean_abs_mbps": 26.266675458828274,
+            "n": 3467
+          },
+          {
+            "age": 50,
+            "feature": "lag_65",
+            "mean_abs_mbps": 26.225440723947774,
+            "n": 3467
+          },
+          {
+            "age": 17,
+            "feature": "lag_32",
+            "mean_abs_mbps": 24.0919434316639,
+            "n": 3467
+          },
+          {
+            "age": 16,
+            "feature": "lag_31",
+            "mean_abs_mbps": 23.47991052707472,
+            "n": 3467
+          },
+          {
+            "age": 28,
+            "feature": "lag_43",
+            "mean_abs_mbps": 23.321402330092283,
+            "n": 3467
+          },
+          {
+            "age": 54,
+            "feature": "lag_69",
+            "mean_abs_mbps": 21.291465710314544,
+            "n": 3467
+          },
+          {
+            "age": 12,
+            "feature": "lag_27",
+            "mean_abs_mbps": 20.661876775042824,
+            "n": 3467
+          },
+          {
+            "age": 57,
+            "feature": "lag_72",
+            "mean_abs_mbps": 18.749880350397415,
+            "n": 3467
+          },
+          {
+            "age": 19,
+            "feature": "lag_34",
+            "mean_abs_mbps": 18.65430780695088,
+            "n": 3467
+          },
+          {
+            "age": 27,
+            "feature": "lag_42",
+            "mean_abs_mbps": 18.565241188249292,
+            "n": 3467
+          },
+          {
+            "age": 9,
+            "feature": "lag_24",
+            "mean_abs_mbps": 17.93523354175492,
+            "n": 3467
+          },
+          {
+            "age": 8,
+            "feature": "lag_23",
+            "mean_abs_mbps": 17.816990842951935,
+            "n": 3467
+          },
+          {
+            "age": 11,
+            "feature": "lag_26",
+            "mean_abs_mbps": 16.290290042504406,
+            "n": 3467
+          },
+          {
+            "age": 34,
+            "feature": "lag_49",
+            "mean_abs_mbps": 16.187914543960567,
+            "n": 3467
+          },
+          {
+            "age": 13,
+            "feature": "lag_28",
+            "mean_abs_mbps": 15.347207942225936,
+            "n": 3467
+          },
+          {
+            "age": 55,
+            "feature": "lag_70",
+            "mean_abs_mbps": 15.045163610507956,
+            "n": 3467
+          },
+          {
+            "age": 41,
+            "feature": "lag_56",
+            "mean_abs_mbps": 14.772276390791971,
+            "n": 3467
+          },
+          {
+            "age": 3,
+            "feature": "lag_18",
+            "mean_abs_mbps": 13.85412776814669,
+            "n": 3467
+          },
+          {
+            "age": 30,
+            "feature": "lag_45",
+            "mean_abs_mbps": 10.92256469534614,
+            "n": 3467
+          },
+          {
+            "age": 45,
+            "feature": "lag_60",
+            "mean_abs_mbps": 10.76430772020145,
+            "n": 3467
+          },
+          {
+            "age": 48,
+            "feature": "lag_63",
+            "mean_abs_mbps": 10.739066805968822,
+            "n": 3467
+          },
+          {
+            "age": 47,
+            "feature": "lag_62",
+            "mean_abs_mbps": 10.587955165053776,
+            "n": 3467
+          },
+          {
+            "age": 24,
+            "feature": "lag_39",
+            "mean_abs_mbps": 9.720467035193668,
+            "n": 3467
+          },
+          {
+            "age": 31,
+            "feature": "lag_46",
+            "mean_abs_mbps": 9.1309135668979,
+            "n": 3467
+          },
+          {
+            "age": 52,
+            "feature": "lag_67",
+            "mean_abs_mbps": 9.02736666331829,
+            "n": 3467
+          },
+          {
+            "age": 23,
+            "feature": "lag_38",
+            "mean_abs_mbps": 8.709603602307862,
+            "n": 3467
+          },
+          {
+            "age": 10,
+            "feature": "lag_25",
+            "mean_abs_mbps": 8.567066600297762,
+            "n": 3467
+          },
+          {
+            "age": 29,
+            "feature": "lag_44",
+            "mean_abs_mbps": 8.373671775537092,
+            "n": 3467
+          },
+          {
+            "age": 44,
+            "feature": "lag_59",
+            "mean_abs_mbps": 7.642398615620487,
+            "n": 3467
+          },
+          {
+            "age": 46,
+            "feature": "lag_61",
+            "mean_abs_mbps": 7.502654632462663,
+            "n": 3467
+          },
+          {
+            "age": 32,
+            "feature": "lag_47",
+            "mean_abs_mbps": 7.3332780193229095,
+            "n": 3467
+          },
+          {
+            "age": 20,
+            "feature": "lag_35",
+            "mean_abs_mbps": 7.153123910352695,
+            "n": 3467
+          },
+          {
+            "age": 14,
+            "feature": "lag_29",
+            "mean_abs_mbps": 6.812524108121208,
+            "n": 3467
+          },
+          {
+            "age": 37,
+            "feature": "lag_52",
+            "mean_abs_mbps": 5.660695299252605,
+            "n": 3467
+          },
+          {
+            "age": 18,
+            "feature": "lag_33",
+            "mean_abs_mbps": 4.626304784492045,
+            "n": 3467
+          },
+          {
+            "age": 33,
+            "feature": "lag_48",
+            "mean_abs_mbps": 4.363246976796303,
+            "n": 3467
+          },
+          {
+            "age": 53,
+            "feature": "lag_68",
+            "mean_abs_mbps": 4.276987695574915,
+            "n": 3467
+          },
+          {
+            "age": 42,
+            "feature": "lag_57",
+            "mean_abs_mbps": 3.5715382429818137,
+            "n": 3467
+          },
+          {
+            "age": 43,
+            "feature": "lag_58",
+            "mean_abs_mbps": 2.8623567788026536,
+            "n": 3467
+          },
+          {
+            "age": 49,
+            "feature": "lag_64",
+            "mean_abs_mbps": 2.7346506088000746,
+            "n": 3467
+          },
+          {
+            "age": 40,
+            "feature": "lag_55",
+            "mean_abs_mbps": 2.6899365150480645,
+            "n": 3467
+          },
+          {
+            "age": 38,
+            "feature": "lag_53",
+            "mean_abs_mbps": 2.6642787626729314,
+            "n": 3467
+          },
+          {
+            "age": 21,
+            "feature": "lag_36",
+            "mean_abs_mbps": 2.239612039394584,
+            "n": 3467
+          },
+          {
+            "age": 1,
+            "feature": "lag_16",
+            "mean_abs_mbps": 1.5303884189456238,
+            "n": 3467
+          },
+          {
+            "age": 36,
+            "feature": "lag_51",
+            "mean_abs_mbps": 1.459775356533807,
+            "n": 3467
+          }
+        ],
+        "middle": [
+          {
+            "age": 0,
+            "feature": "lag_15",
+            "mean_abs_mbps": 379.3702463980569,
+            "n": 8377
+          },
+          {
+            "age": 4,
+            "feature": "lag_19",
+            "mean_abs_mbps": 116.41079063143128,
+            "n": 8377
+          },
+          {
+            "age": 5,
+            "feature": "lag_20",
+            "mean_abs_mbps": 107.32517784254992,
+            "n": 8377
+          },
+          {
+            "age": 59,
+            "feature": "lag_74",
+            "mean_abs_mbps": 73.86720799299003,
+            "n": 8377
+          },
+          {
+            "age": 15,
+            "feature": "lag_30",
+            "mean_abs_mbps": 46.67792299480737,
+            "n": 8377
+          },
+          {
+            "age": 25,
+            "feature": "lag_40",
+            "mean_abs_mbps": 36.4652727492473,
+            "n": 8377
+          },
+          {
+            "age": 39,
+            "feature": "lag_54",
+            "mean_abs_mbps": 33.949255412683165,
+            "n": 8377
+          },
+          {
+            "age": 2,
+            "feature": "lag_17",
+            "mean_abs_mbps": 33.75547726863858,
+            "n": 8377
+          },
+          {
+            "age": 26,
+            "feature": "lag_41",
+            "mean_abs_mbps": 30.513862889173335,
+            "n": 8377
+          },
+          {
+            "age": 6,
+            "feature": "lag_21",
+            "mean_abs_mbps": 28.509750445777204,
+            "n": 8377
+          },
+          {
+            "age": 8,
+            "feature": "lag_23",
+            "mean_abs_mbps": 24.01792086534388,
+            "n": 8377
+          },
+          {
+            "age": 51,
+            "feature": "lag_66",
+            "mean_abs_mbps": 23.637571318550116,
+            "n": 8377
+          },
+          {
+            "age": 58,
+            "feature": "lag_73",
+            "mean_abs_mbps": 23.544807486311694,
+            "n": 8377
+          },
+          {
+            "age": 13,
+            "feature": "lag_28",
+            "mean_abs_mbps": 22.623453349640826,
+            "n": 8377
+          },
+          {
+            "age": 22,
+            "feature": "lag_37",
+            "mean_abs_mbps": 21.98084275001922,
+            "n": 8377
+          },
+          {
+            "age": 57,
+            "feature": "lag_72",
+            "mean_abs_mbps": 21.880924678792113,
+            "n": 8377
+          },
+          {
+            "age": 17,
+            "feature": "lag_32",
+            "mean_abs_mbps": 21.28468399185261,
+            "n": 8377
+          },
+          {
+            "age": 56,
+            "feature": "lag_71",
+            "mean_abs_mbps": 19.214739323734996,
+            "n": 8377
+          },
+          {
+            "age": 50,
+            "feature": "lag_65",
+            "mean_abs_mbps": 18.20320531000659,
+            "n": 8377
+          },
+          {
+            "age": 9,
+            "feature": "lag_24",
+            "mean_abs_mbps": 18.162143457359864,
+            "n": 8377
+          },
+          {
+            "age": 35,
+            "feature": "lag_50",
+            "mean_abs_mbps": 18.068180825625767,
+            "n": 8377
+          },
+          {
+            "age": 7,
+            "feature": "lag_22",
+            "mean_abs_mbps": 17.731377861225617,
+            "n": 8377
+          },
+          {
+            "age": 16,
+            "feature": "lag_31",
+            "mean_abs_mbps": 17.016930054046522,
+            "n": 8377
+          },
+          {
+            "age": 34,
+            "feature": "lag_49",
+            "mean_abs_mbps": 14.269326489468996,
+            "n": 8377
+          },
+          {
+            "age": 27,
+            "feature": "lag_42",
+            "mean_abs_mbps": 13.952502974109688,
+            "n": 8377
+          },
+          {
+            "age": 54,
+            "feature": "lag_69",
+            "mean_abs_mbps": 13.313660231958057,
+            "n": 8377
+          },
+          {
+            "age": 12,
+            "feature": "lag_27",
+            "mean_abs_mbps": 12.607607424942252,
+            "n": 8377
+          },
+          {
+            "age": 55,
+            "feature": "lag_70",
+            "mean_abs_mbps": 12.38485791996856,
+            "n": 8377
+          },
+          {
+            "age": 45,
+            "feature": "lag_60",
+            "mean_abs_mbps": 11.735813431997665,
+            "n": 8377
+          },
+          {
+            "age": 41,
+            "feature": "lag_56",
+            "mean_abs_mbps": 11.539088086444721,
+            "n": 8377
+          },
+          {
+            "age": 11,
+            "feature": "lag_26",
+            "mean_abs_mbps": 11.317598698360777,
+            "n": 8377
+          },
+          {
+            "age": 23,
+            "feature": "lag_38",
+            "mean_abs_mbps": 11.137396685779985,
+            "n": 8377
+          },
+          {
+            "age": 14,
+            "feature": "lag_29",
+            "mean_abs_mbps": 10.974980238996961,
+            "n": 8377
+          },
+          {
+            "age": 1,
+            "feature": "lag_16",
+            "mean_abs_mbps": 10.323706436673525,
+            "n": 8377
+          },
+          {
+            "age": 18,
+            "feature": "lag_33",
+            "mean_abs_mbps": 8.772397723430482,
+            "n": 8377
+          },
+          {
+            "age": 10,
+            "feature": "lag_25",
+            "mean_abs_mbps": 8.61728172598226,
+            "n": 8377
+          },
+          {
+            "age": 31,
+            "feature": "lag_46",
+            "mean_abs_mbps": 8.520757832485145,
+            "n": 8377
+          },
+          {
+            "age": 24,
+            "feature": "lag_39",
+            "mean_abs_mbps": 7.926520983843902,
+            "n": 8377
+          },
+          {
+            "age": 28,
+            "feature": "lag_43",
+            "mean_abs_mbps": 7.79723362115981,
+            "n": 8377
+          },
+          {
+            "age": 3,
+            "feature": "lag_18",
+            "mean_abs_mbps": 7.738948340862242,
+            "n": 8377
+          },
+          {
+            "age": 33,
+            "feature": "lag_48",
+            "mean_abs_mbps": 7.425581579214128,
+            "n": 8377
+          },
+          {
+            "age": 52,
+            "feature": "lag_67",
+            "mean_abs_mbps": 7.126251699685094,
+            "n": 8377
+          },
+          {
+            "age": 48,
+            "feature": "lag_63",
+            "mean_abs_mbps": 7.057980160152085,
+            "n": 8377
+          },
+          {
+            "age": 37,
+            "feature": "lag_52",
+            "mean_abs_mbps": 6.665934428256025,
+            "n": 8377
+          },
+          {
+            "age": 38,
+            "feature": "lag_53",
+            "mean_abs_mbps": 5.912445576728645,
+            "n": 8377
+          },
+          {
+            "age": 53,
+            "feature": "lag_68",
+            "mean_abs_mbps": 5.198427045423357,
+            "n": 8377
+          },
+          {
+            "age": 19,
+            "feature": "lag_34",
+            "mean_abs_mbps": 5.051426599712297,
+            "n": 8377
+          },
+          {
+            "age": 47,
+            "feature": "lag_62",
+            "mean_abs_mbps": 4.5997064658620195,
+            "n": 8377
+          },
+          {
+            "age": 30,
+            "feature": "lag_45",
+            "mean_abs_mbps": 4.247209381230751,
+            "n": 8377
+          },
+          {
+            "age": 36,
+            "feature": "lag_51",
+            "mean_abs_mbps": 4.137694508311351,
+            "n": 8377
+          },
+          {
+            "age": 20,
+            "feature": "lag_35",
+            "mean_abs_mbps": 4.086043200227361,
+            "n": 8377
+          },
+          {
+            "age": 46,
+            "feature": "lag_61",
+            "mean_abs_mbps": 3.980216075049777,
+            "n": 8377
+          },
+          {
+            "age": 21,
+            "feature": "lag_36",
+            "mean_abs_mbps": 3.9442166416807205,
+            "n": 8377
+          },
+          {
+            "age": 42,
+            "feature": "lag_57",
+            "mean_abs_mbps": 3.5642338606922612,
+            "n": 8377
+          },
+          {
+            "age": 43,
+            "feature": "lag_58",
+            "mean_abs_mbps": 3.3010407014885246,
+            "n": 8377
+          },
+          {
+            "age": 32,
+            "feature": "lag_47",
+            "mean_abs_mbps": 3.1349161709828346,
+            "n": 8377
+          },
+          {
+            "age": 29,
+            "feature": "lag_44",
+            "mean_abs_mbps": 2.777651475427247,
+            "n": 8377
+          },
+          {
+            "age": 40,
+            "feature": "lag_55",
+            "mean_abs_mbps": 2.479537141019623,
+            "n": 8377
+          },
+          {
+            "age": 49,
+            "feature": "lag_64",
+            "mean_abs_mbps": 2.0722814054239818,
+            "n": 8377
+          },
+          {
+            "age": 44,
+            "feature": "lag_59",
+            "mean_abs_mbps": 1.0464442771048659,
+            "n": 8377
+          }
+        ],
+        "high": [
+          {
+            "age": 0,
+            "feature": "lag_15",
+            "mean_abs_mbps": 1782.9064875995493,
+            "n": 2734
+          },
+          {
+            "age": 5,
+            "feature": "lag_20",
+            "mean_abs_mbps": 342.5413869726632,
+            "n": 2734
+          },
+          {
+            "age": 4,
+            "feature": "lag_19",
+            "mean_abs_mbps": 267.63433718454604,
+            "n": 2734
+          },
+          {
+            "age": 59,
+            "feature": "lag_74",
+            "mean_abs_mbps": 148.31452508285457,
+            "n": 2734
+          },
+          {
+            "age": 6,
+            "feature": "lag_21",
+            "mean_abs_mbps": 129.3000587444499,
+            "n": 2734
+          },
+          {
+            "age": 15,
+            "feature": "lag_30",
+            "mean_abs_mbps": 107.35845373718078,
+            "n": 2734
+          },
+          {
+            "age": 3,
+            "feature": "lag_18",
+            "mean_abs_mbps": 100.89188766973018,
+            "n": 2734
+          },
+          {
+            "age": 2,
+            "feature": "lag_17",
+            "mean_abs_mbps": 89.89370726911186,
+            "n": 2734
+          },
+          {
+            "age": 8,
+            "feature": "lag_23",
+            "mean_abs_mbps": 85.60488422960589,
+            "n": 2734
+          },
+          {
+            "age": 25,
+            "feature": "lag_40",
+            "mean_abs_mbps": 69.21185770946954,
+            "n": 2734
+          },
+          {
+            "age": 17,
+            "feature": "lag_32",
+            "mean_abs_mbps": 61.79580027993221,
+            "n": 2734
+          },
+          {
+            "age": 34,
+            "feature": "lag_49",
+            "mean_abs_mbps": 50.41644284968491,
+            "n": 2734
+          },
+          {
+            "age": 1,
+            "feature": "lag_16",
+            "mean_abs_mbps": 50.224593014113644,
+            "n": 2734
+          },
+          {
+            "age": 57,
+            "feature": "lag_72",
+            "mean_abs_mbps": 41.671530453555,
+            "n": 2734
+          },
+          {
+            "age": 31,
+            "feature": "lag_46",
+            "mean_abs_mbps": 41.46394106590931,
+            "n": 2734
+          },
+          {
+            "age": 14,
+            "feature": "lag_29",
+            "mean_abs_mbps": 38.58132854592527,
+            "n": 2734
+          },
+          {
+            "age": 11,
+            "feature": "lag_26",
+            "mean_abs_mbps": 32.73381142722662,
+            "n": 2734
+          },
+          {
+            "age": 33,
+            "feature": "lag_48",
+            "mean_abs_mbps": 31.99956443719157,
+            "n": 2734
+          },
+          {
+            "age": 16,
+            "feature": "lag_31",
+            "mean_abs_mbps": 29.869709148128255,
+            "n": 2734
+          },
+          {
+            "age": 29,
+            "feature": "lag_44",
+            "mean_abs_mbps": 29.575515664303193,
+            "n": 2734
+          },
+          {
+            "age": 58,
+            "feature": "lag_73",
+            "mean_abs_mbps": 28.65411239651515,
+            "n": 2734
+          },
+          {
+            "age": 36,
+            "feature": "lag_51",
+            "mean_abs_mbps": 27.64170786029037,
+            "n": 2734
+          },
+          {
+            "age": 56,
+            "feature": "lag_71",
+            "mean_abs_mbps": 27.386898174345077,
+            "n": 2734
+          },
+          {
+            "age": 28,
+            "feature": "lag_43",
+            "mean_abs_mbps": 26.32203098804855,
+            "n": 2734
+          },
+          {
+            "age": 10,
+            "feature": "lag_25",
+            "mean_abs_mbps": 24.813688868478256,
+            "n": 2734
+          },
+          {
+            "age": 7,
+            "feature": "lag_22",
+            "mean_abs_mbps": 23.286761717012407,
+            "n": 2734
+          },
+          {
+            "age": 39,
+            "feature": "lag_54",
+            "mean_abs_mbps": 21.746623020049597,
+            "n": 2734
+          },
+          {
+            "age": 12,
+            "feature": "lag_27",
+            "mean_abs_mbps": 21.473487685570095,
+            "n": 2734
+          },
+          {
+            "age": 21,
+            "feature": "lag_36",
+            "mean_abs_mbps": 20.80922050856397,
+            "n": 2734
+          },
+          {
+            "age": 51,
+            "feature": "lag_66",
+            "mean_abs_mbps": 20.210729822713162,
+            "n": 2734
+          },
+          {
+            "age": 30,
+            "feature": "lag_45",
+            "mean_abs_mbps": 19.537736971859548,
+            "n": 2734
+          },
+          {
+            "age": 45,
+            "feature": "lag_60",
+            "mean_abs_mbps": 19.10658250937692,
+            "n": 2734
+          },
+          {
+            "age": 55,
+            "feature": "lag_70",
+            "mean_abs_mbps": 18.945399669753886,
+            "n": 2734
+          },
+          {
+            "age": 9,
+            "feature": "lag_24",
+            "mean_abs_mbps": 16.7010842359447,
+            "n": 2734
+          },
+          {
+            "age": 13,
+            "feature": "lag_28",
+            "mean_abs_mbps": 15.157081286833726,
+            "n": 2734
+          },
+          {
+            "age": 40,
+            "feature": "lag_55",
+            "mean_abs_mbps": 14.342689685169239,
+            "n": 2734
+          },
+          {
+            "age": 35,
+            "feature": "lag_50",
+            "mean_abs_mbps": 13.062320533379552,
+            "n": 2734
+          },
+          {
+            "age": 23,
+            "feature": "lag_38",
+            "mean_abs_mbps": 12.548295866880613,
+            "n": 2734
+          },
+          {
+            "age": 27,
+            "feature": "lag_42",
+            "mean_abs_mbps": 11.794315062490535,
+            "n": 2734
+          },
+          {
+            "age": 19,
+            "feature": "lag_34",
+            "mean_abs_mbps": 11.638468950648942,
+            "n": 2734
+          },
+          {
+            "age": 37,
+            "feature": "lag_52",
+            "mean_abs_mbps": 11.475035478144981,
+            "n": 2734
+          },
+          {
+            "age": 52,
+            "feature": "lag_67",
+            "mean_abs_mbps": 10.949949229671603,
+            "n": 2734
+          },
+          {
+            "age": 24,
+            "feature": "lag_39",
+            "mean_abs_mbps": 10.881224960917178,
+            "n": 2734
+          },
+          {
+            "age": 38,
+            "feature": "lag_53",
+            "mean_abs_mbps": 10.46239129289298,
+            "n": 2734
+          },
+          {
+            "age": 50,
+            "feature": "lag_65",
+            "mean_abs_mbps": 10.112845497411604,
+            "n": 2734
+          },
+          {
+            "age": 54,
+            "feature": "lag_69",
+            "mean_abs_mbps": 9.856565950077467,
+            "n": 2734
+          },
+          {
+            "age": 32,
+            "feature": "lag_47",
+            "mean_abs_mbps": 8.256508692423182,
+            "n": 2734
+          },
+          {
+            "age": 22,
+            "feature": "lag_37",
+            "mean_abs_mbps": 8.083915153482211,
+            "n": 2734
+          },
+          {
+            "age": 18,
+            "feature": "lag_33",
+            "mean_abs_mbps": 7.913295535175859,
+            "n": 2734
+          },
+          {
+            "age": 42,
+            "feature": "lag_57",
+            "mean_abs_mbps": 7.097160208877653,
+            "n": 2734
+          },
+          {
+            "age": 26,
+            "feature": "lag_41",
+            "mean_abs_mbps": 6.810576566288571,
+            "n": 2734
+          },
+          {
+            "age": 43,
+            "feature": "lag_58",
+            "mean_abs_mbps": 6.471514254634697,
+            "n": 2734
+          },
+          {
+            "age": 53,
+            "feature": "lag_68",
+            "mean_abs_mbps": 6.212451954733907,
+            "n": 2734
+          },
+          {
+            "age": 20,
+            "feature": "lag_35",
+            "mean_abs_mbps": 6.083233510570201,
+            "n": 2734
+          },
+          {
+            "age": 41,
+            "feature": "lag_56",
+            "mean_abs_mbps": 5.878541001370115,
+            "n": 2734
+          },
+          {
+            "age": 49,
+            "feature": "lag_64",
+            "mean_abs_mbps": 5.329009625585185,
+            "n": 2734
+          },
+          {
+            "age": 48,
+            "feature": "lag_63",
+            "mean_abs_mbps": 4.535081226446808,
+            "n": 2734
+          },
+          {
+            "age": 46,
+            "feature": "lag_61",
+            "mean_abs_mbps": 4.330312296819356,
+            "n": 2734
+          },
+          {
+            "age": 47,
+            "feature": "lag_62",
+            "mean_abs_mbps": 3.812483765451945,
+            "n": 2734
+          },
+          {
+            "age": 44,
+            "feature": "lag_59",
+            "mean_abs_mbps": 3.162620186556373,
+            "n": 2734
+          }
+        ]
+      }
+    },
+    {
+      "horizon_minutes": 60,
+      "models": [
+        {
+          "id": "xgboost",
+          "name": "XGBoost",
+          "mae": 652.3955330346689,
+          "rmse": 876.3304005133037,
+          "smape_pct": 14.409868090134982,
+          "runs": 1,
+          "p50_ms": 0.2641000010044081,
+          "p95_ms": 0.4799400014235288,
+          "batch_s": 0.042379800001072,
+          "batch_peak_mib": 476.2578125,
+          "file_bytes": 871021.0
+        },
+        {
+          "id": "vmd_gru",
+          "name": "Revised VMD-GRU",
+          "mae": 707.3120502505966,
+          "rmse": 927.9873995175125,
+          "smape_pct": 15.881576370936163,
+          "runs": 5,
+          "p50_ms": 4.908249999061809,
+          "p95_ms": 9.97913999854063,
+          "batch_s": 6.259892900001432,
+          "batch_peak_mib": 370.48046875,
+          "file_bytes": 6544.0
+        },
+        {
+          "id": "haar_gru",
+          "name": "Haar GRU",
+          "mae": 713.8058805061764,
+          "rmse": 943.9867378086194,
+          "smape_pct": 16.03362830199185,
+          "runs": 5,
+          "p50_ms": 1.884149998659268,
+          "p95_ms": 3.0720249995283653,
+          "batch_s": 0.5094556000003649,
+          "batch_peak_mib": 363.05859375,
+          "file_bytes": 6431.0
+        },
+        {
+          "id": "raw_gru",
+          "name": "Raw GRU",
+          "mae": 745.1639555291966,
+          "rmse": 985.0220491034859,
+          "smape_pct": 16.750287527662316,
+          "runs": 5,
+          "p50_ms": 1.557900000989321,
+          "p95_ms": 2.472345000205677,
+          "batch_s": 0.4800248999999894,
+          "batch_peak_mib": 361.4140625,
+          "file_bytes": 6096.0
+        },
+        {
+          "id": "ridge",
+          "name": "Ridge",
+          "mae": 770.8425595418364,
+          "rmse": 1007.5926761733558,
+          "smape_pct": 17.380187353989044,
+          "runs": 1,
+          "p50_ms": 0.0053999992815079,
+          "p95_ms": 0.0075999996624886,
+          "batch_s": 0.0025511000021651,
+          "batch_peak_mib": 476.90234375,
+          "file_bytes": 2426.0
+        },
+        {
+          "id": "vmd_lstm",
+          "name": "Revised VMD-LSTM",
+          "mae": 824.2307389211383,
+          "rmse": 1089.2694769797213,
+          "smape_pct": 18.277735168250317,
+          "runs": 5,
+          "p50_ms": 4.660499998863088,
+          "p95_ms": 8.165335000376217,
+          "batch_s": 6.041451600001892,
+          "batch_peak_mib": 370.48046875,
+          "file_bytes": 7455.0
+        },
+        {
+          "id": "haar_lstm",
+          "name": "Haar LSTM",
+          "mae": 837.0867368128991,
+          "rmse": 1109.3353432199547,
+          "smape_pct": 18.46098721928479,
+          "runs": 5,
+          "p50_ms": 2.1109499994054204,
+          "p95_ms": 2.8099399996790444,
+          "batch_s": 0.2756579000015335,
+          "batch_peak_mib": 363.05859375,
+          "file_bytes": 7342.0
+        },
+        {
+          "id": "raw_lstm",
+          "name": "Raw LSTM",
+          "mae": 908.7072302196218,
+          "rmse": 1211.7635364408593,
+          "smape_pct": 19.834590461836193,
+          "runs": 5,
+          "p50_ms": 1.7035000018950086,
+          "p95_ms": 2.3793350021151123,
+          "batch_s": 0.2174940000004426,
+          "batch_peak_mib": 362.140625,
+          "file_bytes": 6879.0
+        },
+        {
+          "id": "persistence",
+          "name": "Persistence",
+          "mae": 916.8513599983306,
+          "rmse": 1245.9830450901363,
+          "smape_pct": 20.033887885487857,
+          "runs": 1
+        },
+        {
+          "id": "daily",
+          "name": "Daily naive",
+          "mae": 1472.2334235035398,
+          "rmse": 2473.48278397188,
+          "smape_pct": 26.136124608527574,
+          "runs": 1
+        }
+      ],
+      "shap": {
+        "all": [
+          {
+            "age": 0,
+            "feature": "lag_60",
+            "mean_abs_mbps": 542.1371637604121,
+            "n": 14578
+          },
+          {
+            "age": 59,
+            "feature": "lag_119",
+            "mean_abs_mbps": 414.6725518515764,
+            "n": 14578
+          },
+          {
+            "age": 2,
+            "feature": "lag_62",
+            "mean_abs_mbps": 177.10460564254868,
+            "n": 14578
+          },
+          {
+            "age": 1,
+            "feature": "lag_61",
+            "mean_abs_mbps": 143.67971688858466,
+            "n": 14578
+          },
+          {
+            "age": 7,
+            "feature": "lag_67",
+            "mean_abs_mbps": 90.55731637704704,
+            "n": 14578
+          },
+          {
+            "age": 6,
+            "feature": "lag_66",
+            "mean_abs_mbps": 84.34173073683425,
+            "n": 14578
+          },
+          {
+            "age": 4,
+            "feature": "lag_64",
+            "mean_abs_mbps": 83.32708843070377,
+            "n": 14578
+          },
+          {
+            "age": 5,
+            "feature": "lag_65",
+            "mean_abs_mbps": 82.45286589406844,
+            "n": 14578
+          },
+          {
+            "age": 3,
+            "feature": "lag_63",
+            "mean_abs_mbps": 71.89348286733293,
+            "n": 14578
+          },
+          {
+            "age": 45,
+            "feature": "lag_105",
+            "mean_abs_mbps": 69.0300784446617,
+            "n": 14578
+          },
+          {
+            "age": 8,
+            "feature": "lag_68",
+            "mean_abs_mbps": 63.49891972823007,
+            "n": 14578
+          },
+          {
+            "age": 58,
+            "feature": "lag_118",
+            "mean_abs_mbps": 59.7506280052429,
+            "n": 14578
+          },
+          {
+            "age": 14,
+            "feature": "lag_74",
+            "mean_abs_mbps": 58.8826170679857,
+            "n": 14578
+          },
+          {
+            "age": 18,
+            "feature": "lag_78",
+            "mean_abs_mbps": 56.25778207377301,
+            "n": 14578
+          },
+          {
+            "age": 36,
+            "feature": "lag_96",
+            "mean_abs_mbps": 49.60652125106506,
+            "n": 14578
+          },
+          {
+            "age": 48,
+            "feature": "lag_108",
+            "mean_abs_mbps": 45.86789055729816,
+            "n": 14578
+          },
+          {
+            "age": 57,
+            "feature": "lag_117",
+            "mean_abs_mbps": 45.306543879631825,
+            "n": 14578
+          },
+          {
+            "age": 11,
+            "feature": "lag_71",
+            "mean_abs_mbps": 44.10440853169991,
+            "n": 14578
+          },
+          {
+            "age": 56,
+            "feature": "lag_116",
+            "mean_abs_mbps": 39.93725809861281,
+            "n": 14578
+          },
+          {
+            "age": 35,
+            "feature": "lag_95",
+            "mean_abs_mbps": 37.336714721383,
+            "n": 14578
+          },
+          {
+            "age": 15,
+            "feature": "lag_75",
+            "mean_abs_mbps": 35.18921884374206,
+            "n": 14578
+          },
+          {
+            "age": 39,
+            "feature": "lag_99",
+            "mean_abs_mbps": 34.084541223057016,
+            "n": 14578
+          },
+          {
+            "age": 53,
+            "feature": "lag_113",
+            "mean_abs_mbps": 32.72207409327604,
+            "n": 14578
+          },
+          {
+            "age": 19,
+            "feature": "lag_79",
+            "mean_abs_mbps": 32.53461843706557,
+            "n": 14578
+          },
+          {
+            "age": 55,
+            "feature": "lag_115",
+            "mean_abs_mbps": 31.102065658354732,
+            "n": 14578
+          },
+          {
+            "age": 32,
+            "feature": "lag_92",
+            "mean_abs_mbps": 29.15317409702355,
+            "n": 14578
+          },
+          {
+            "age": 54,
+            "feature": "lag_114",
+            "mean_abs_mbps": 28.455345058440855,
+            "n": 14578
+          },
+          {
+            "age": 9,
+            "feature": "lag_69",
+            "mean_abs_mbps": 27.482079974203973,
+            "n": 14578
+          },
+          {
+            "age": 43,
+            "feature": "lag_103",
+            "mean_abs_mbps": 26.333642362853205,
+            "n": 14578
+          },
+          {
+            "age": 51,
+            "feature": "lag_111",
+            "mean_abs_mbps": 25.430839862035363,
+            "n": 14578
+          },
+          {
+            "age": 22,
+            "feature": "lag_82",
+            "mean_abs_mbps": 24.927127391601303,
+            "n": 14578
+          },
+          {
+            "age": 52,
+            "feature": "lag_112",
+            "mean_abs_mbps": 24.293303864573762,
+            "n": 14578
+          },
+          {
+            "age": 34,
+            "feature": "lag_94",
+            "mean_abs_mbps": 23.667814678068254,
+            "n": 14578
+          },
+          {
+            "age": 41,
+            "feature": "lag_101",
+            "mean_abs_mbps": 23.585683908039698,
+            "n": 14578
+          },
+          {
+            "age": 12,
+            "feature": "lag_72",
+            "mean_abs_mbps": 22.72245347887316,
+            "n": 14578
+          },
+          {
+            "age": 10,
+            "feature": "lag_70",
+            "mean_abs_mbps": 21.77899553483915,
+            "n": 14578
+          },
+          {
+            "age": 16,
+            "feature": "lag_76",
+            "mean_abs_mbps": 21.395197034854096,
+            "n": 14578
+          },
+          {
+            "age": 44,
+            "feature": "lag_104",
+            "mean_abs_mbps": 20.85758139501986,
+            "n": 14578
+          },
+          {
+            "age": 13,
+            "feature": "lag_73",
+            "mean_abs_mbps": 20.288918371861097,
+            "n": 14578
+          },
+          {
+            "age": 29,
+            "feature": "lag_89",
+            "mean_abs_mbps": 20.181935623763334,
+            "n": 14578
+          },
+          {
+            "age": 17,
+            "feature": "lag_77",
+            "mean_abs_mbps": 19.681713101117275,
+            "n": 14578
+          },
+          {
+            "age": 49,
+            "feature": "lag_109",
+            "mean_abs_mbps": 19.198531575425132,
+            "n": 14578
+          },
+          {
+            "age": 50,
+            "feature": "lag_110",
+            "mean_abs_mbps": 19.12196763338349,
+            "n": 14578
+          },
+          {
+            "age": 21,
+            "feature": "lag_81",
+            "mean_abs_mbps": 17.49782539624248,
+            "n": 14578
+          },
+          {
+            "age": 20,
+            "feature": "lag_80",
+            "mean_abs_mbps": 17.371294374055502,
+            "n": 14578
+          },
+          {
+            "age": 31,
+            "feature": "lag_91",
+            "mean_abs_mbps": 17.20442260598841,
+            "n": 14578
+          },
+          {
+            "age": 26,
+            "feature": "lag_86",
+            "mean_abs_mbps": 15.834721623694389,
+            "n": 14578
+          },
+          {
+            "age": 25,
+            "feature": "lag_85",
+            "mean_abs_mbps": 14.876583292831432,
+            "n": 14578
+          },
+          {
+            "age": 38,
+            "feature": "lag_98",
+            "mean_abs_mbps": 14.845903148364835,
+            "n": 14578
+          },
+          {
+            "age": 46,
+            "feature": "lag_106",
+            "mean_abs_mbps": 14.55269225435872,
+            "n": 14578
+          },
+          {
+            "age": 42,
+            "feature": "lag_102",
+            "mean_abs_mbps": 13.221171035428897,
+            "n": 14578
+          },
+          {
+            "age": 47,
+            "feature": "lag_107",
+            "mean_abs_mbps": 12.00951766866023,
+            "n": 14578
+          },
+          {
+            "age": 24,
+            "feature": "lag_84",
+            "mean_abs_mbps": 11.892110243823755,
+            "n": 14578
+          },
+          {
+            "age": 33,
+            "feature": "lag_93",
+            "mean_abs_mbps": 11.641336753343554,
+            "n": 14578
+          },
+          {
+            "age": 27,
+            "feature": "lag_87",
+            "mean_abs_mbps": 10.337343373634754,
+            "n": 14578
+          },
+          {
+            "age": 23,
+            "feature": "lag_83",
+            "mean_abs_mbps": 10.288800704344125,
+            "n": 14578
+          },
+          {
+            "age": 28,
+            "feature": "lag_88",
+            "mean_abs_mbps": 9.159884298727016,
+            "n": 14578
+          },
+          {
+            "age": 40,
+            "feature": "lag_100",
+            "mean_abs_mbps": 8.994993143925148,
+            "n": 14578
+          },
+          {
+            "age": 30,
+            "feature": "lag_90",
+            "mean_abs_mbps": 8.140691824149886,
+            "n": 14578
+          },
+          {
+            "age": 37,
+            "feature": "lag_97",
+            "mean_abs_mbps": 7.046267924786108,
+            "n": 14578
+          }
+        ],
+        "low": [
+          {
+            "age": 59,
+            "feature": "lag_119",
+            "mean_abs_mbps": 531.7716947950228,
+            "n": 3471
+          },
+          {
+            "age": 0,
+            "feature": "lag_60",
+            "mean_abs_mbps": 163.62556922638393,
+            "n": 3471
+          },
+          {
+            "age": 2,
+            "feature": "lag_62",
+            "mean_abs_mbps": 127.65490654225104,
+            "n": 3471
+          },
+          {
+            "age": 58,
+            "feature": "lag_118",
+            "mean_abs_mbps": 94.38205033775931,
+            "n": 3471
+          },
+          {
+            "age": 3,
+            "feature": "lag_63",
+            "mean_abs_mbps": 94.34393970426939,
+            "n": 3471
+          },
+          {
+            "age": 45,
+            "feature": "lag_105",
+            "mean_abs_mbps": 94.27706470011428,
+            "n": 3471
+          },
+          {
+            "age": 6,
+            "feature": "lag_66",
+            "mean_abs_mbps": 91.98258395034104,
+            "n": 3471
+          },
+          {
+            "age": 4,
+            "feature": "lag_64",
+            "mean_abs_mbps": 82.99710142009714,
+            "n": 3471
+          },
+          {
+            "age": 5,
+            "feature": "lag_65",
+            "mean_abs_mbps": 74.6875505047791,
+            "n": 3471
+          },
+          {
+            "age": 18,
+            "feature": "lag_78",
+            "mean_abs_mbps": 62.56489792861982,
+            "n": 3471
+          },
+          {
+            "age": 48,
+            "feature": "lag_108",
+            "mean_abs_mbps": 57.59791169074522,
+            "n": 3471
+          },
+          {
+            "age": 36,
+            "feature": "lag_96",
+            "mean_abs_mbps": 54.24222051142547,
+            "n": 3471
+          },
+          {
+            "age": 56,
+            "feature": "lag_116",
+            "mean_abs_mbps": 50.82747251563283,
+            "n": 3471
+          },
+          {
+            "age": 57,
+            "feature": "lag_117",
+            "mean_abs_mbps": 50.297037215773,
+            "n": 3471
+          },
+          {
+            "age": 8,
+            "feature": "lag_68",
+            "mean_abs_mbps": 48.640544591445256,
+            "n": 3471
+          },
+          {
+            "age": 32,
+            "feature": "lag_92",
+            "mean_abs_mbps": 43.187431436722164,
+            "n": 3471
+          },
+          {
+            "age": 22,
+            "feature": "lag_82",
+            "mean_abs_mbps": 38.140268787531305,
+            "n": 3471
+          },
+          {
+            "age": 15,
+            "feature": "lag_75",
+            "mean_abs_mbps": 37.31129263787474,
+            "n": 3471
+          },
+          {
+            "age": 1,
+            "feature": "lag_61",
+            "mean_abs_mbps": 35.88382431407529,
+            "n": 3471
+          },
+          {
+            "age": 41,
+            "feature": "lag_101",
+            "mean_abs_mbps": 35.35545556124024,
+            "n": 3471
+          },
+          {
+            "age": 7,
+            "feature": "lag_67",
+            "mean_abs_mbps": 31.929902385685242,
+            "n": 3471
+          },
+          {
+            "age": 54,
+            "feature": "lag_114",
+            "mean_abs_mbps": 30.399207696041724,
+            "n": 3471
+          },
+          {
+            "age": 21,
+            "feature": "lag_81",
+            "mean_abs_mbps": 29.517648764901256,
+            "n": 3471
+          },
+          {
+            "age": 39,
+            "feature": "lag_99",
+            "mean_abs_mbps": 29.40650154583669,
+            "n": 3471
+          },
+          {
+            "age": 31,
+            "feature": "lag_91",
+            "mean_abs_mbps": 29.20679096061494,
+            "n": 3471
+          },
+          {
+            "age": 26,
+            "feature": "lag_86",
+            "mean_abs_mbps": 28.770980330785665,
+            "n": 3471
+          },
+          {
+            "age": 53,
+            "feature": "lag_113",
+            "mean_abs_mbps": 28.563831168227704,
+            "n": 3471
+          },
+          {
+            "age": 55,
+            "feature": "lag_115",
+            "mean_abs_mbps": 27.917889368712036,
+            "n": 3471
+          },
+          {
+            "age": 16,
+            "feature": "lag_76",
+            "mean_abs_mbps": 26.492542933671594,
+            "n": 3471
+          },
+          {
+            "age": 19,
+            "feature": "lag_79",
+            "mean_abs_mbps": 25.42133905934999,
+            "n": 3471
+          },
+          {
+            "age": 51,
+            "feature": "lag_111",
+            "mean_abs_mbps": 25.232739007428343,
+            "n": 3471
+          },
+          {
+            "age": 44,
+            "feature": "lag_104",
+            "mean_abs_mbps": 23.94218523505763,
+            "n": 3471
+          },
+          {
+            "age": 52,
+            "feature": "lag_112",
+            "mean_abs_mbps": 23.340063963384853,
+            "n": 3471
+          },
+          {
+            "age": 35,
+            "feature": "lag_95",
+            "mean_abs_mbps": 23.034047328897607,
+            "n": 3471
+          },
+          {
+            "age": 29,
+            "feature": "lag_89",
+            "mean_abs_mbps": 21.66017746190492,
+            "n": 3471
+          },
+          {
+            "age": 46,
+            "feature": "lag_106",
+            "mean_abs_mbps": 21.42117192280873,
+            "n": 3471
+          },
+          {
+            "age": 50,
+            "feature": "lag_110",
+            "mean_abs_mbps": 20.754422292010272,
+            "n": 3471
+          },
+          {
+            "age": 42,
+            "feature": "lag_102",
+            "mean_abs_mbps": 20.751388193061185,
+            "n": 3471
+          },
+          {
+            "age": 49,
+            "feature": "lag_109",
+            "mean_abs_mbps": 19.67356952443586,
+            "n": 3471
+          },
+          {
+            "age": 40,
+            "feature": "lag_100",
+            "mean_abs_mbps": 19.349927693764265,
+            "n": 3471
+          },
+          {
+            "age": 43,
+            "feature": "lag_103",
+            "mean_abs_mbps": 18.818966584997607,
+            "n": 3471
+          },
+          {
+            "age": 24,
+            "feature": "lag_84",
+            "mean_abs_mbps": 18.213428569858337,
+            "n": 3471
+          },
+          {
+            "age": 17,
+            "feature": "lag_77",
+            "mean_abs_mbps": 17.78390666179346,
+            "n": 3471
+          },
+          {
+            "age": 25,
+            "feature": "lag_85",
+            "mean_abs_mbps": 16.553326396717527,
+            "n": 3471
+          },
+          {
+            "age": 13,
+            "feature": "lag_73",
+            "mean_abs_mbps": 15.972473216173595,
+            "n": 3471
+          },
+          {
+            "age": 20,
+            "feature": "lag_80",
+            "mean_abs_mbps": 15.037234449139318,
+            "n": 3471
+          },
+          {
+            "age": 28,
+            "feature": "lag_88",
+            "mean_abs_mbps": 14.96966938719527,
+            "n": 3471
+          },
+          {
+            "age": 34,
+            "feature": "lag_94",
+            "mean_abs_mbps": 14.671970873425018,
+            "n": 3471
+          },
+          {
+            "age": 27,
+            "feature": "lag_87",
+            "mean_abs_mbps": 13.368477776127156,
+            "n": 3471
+          },
+          {
+            "age": 37,
+            "feature": "lag_97",
+            "mean_abs_mbps": 13.217514331227969,
+            "n": 3471
+          },
+          {
+            "age": 33,
+            "feature": "lag_93",
+            "mean_abs_mbps": 13.164149696223499,
+            "n": 3471
+          },
+          {
+            "age": 14,
+            "feature": "lag_74",
+            "mean_abs_mbps": 12.342686893616449,
+            "n": 3471
+          },
+          {
+            "age": 9,
+            "feature": "lag_69",
+            "mean_abs_mbps": 12.253413901796328,
+            "n": 3471
+          },
+          {
+            "age": 38,
+            "feature": "lag_98",
+            "mean_abs_mbps": 12.124792075131836,
+            "n": 3471
+          },
+          {
+            "age": 23,
+            "feature": "lag_83",
+            "mean_abs_mbps": 11.583456337314557,
+            "n": 3471
+          },
+          {
+            "age": 30,
+            "feature": "lag_90",
+            "mean_abs_mbps": 10.705704500200563,
+            "n": 3471
+          },
+          {
+            "age": 11,
+            "feature": "lag_71",
+            "mean_abs_mbps": 6.797519542167387,
+            "n": 3471
+          },
+          {
+            "age": 47,
+            "feature": "lag_107",
+            "mean_abs_mbps": 5.610542704135789,
+            "n": 3471
+          },
+          {
+            "age": 12,
+            "feature": "lag_72",
+            "mean_abs_mbps": 4.794951390852822,
+            "n": 3471
+          },
+          {
+            "age": 10,
+            "feature": "lag_70",
+            "mean_abs_mbps": 3.974786307565595,
+            "n": 3471
+          }
+        ],
+        "middle": [
+          {
+            "age": 0,
+            "feature": "lag_60",
+            "mean_abs_mbps": 346.23550961832433,
+            "n": 8424
+          },
+          {
+            "age": 59,
+            "feature": "lag_119",
+            "mean_abs_mbps": 342.4646424484399,
+            "n": 8424
+          },
+          {
+            "age": 1,
+            "feature": "lag_61",
+            "mean_abs_mbps": 176.10502816708748,
+            "n": 8424
+          },
+          {
+            "age": 2,
+            "feature": "lag_62",
+            "mean_abs_mbps": 167.32591146264528,
+            "n": 8424
+          },
+          {
+            "age": 7,
+            "feature": "lag_67",
+            "mean_abs_mbps": 78.79881817200253,
+            "n": 8424
+          },
+          {
+            "age": 45,
+            "feature": "lag_105",
+            "mean_abs_mbps": 73.59757066046305,
+            "n": 8424
+          },
+          {
+            "age": 3,
+            "feature": "lag_63",
+            "mean_abs_mbps": 56.50658023393256,
+            "n": 8424
+          },
+          {
+            "age": 6,
+            "feature": "lag_66",
+            "mean_abs_mbps": 56.094645045233136,
+            "n": 8424
+          },
+          {
+            "age": 4,
+            "feature": "lag_64",
+            "mean_abs_mbps": 55.0338637465673,
+            "n": 8424
+          },
+          {
+            "age": 5,
+            "feature": "lag_65",
+            "mean_abs_mbps": 52.033929262256756,
+            "n": 8424
+          },
+          {
+            "age": 8,
+            "feature": "lag_68",
+            "mean_abs_mbps": 51.707590173712354,
+            "n": 8424
+          },
+          {
+            "age": 36,
+            "feature": "lag_96",
+            "mean_abs_mbps": 48.895438901239615,
+            "n": 8424
+          },
+          {
+            "age": 58,
+            "feature": "lag_118",
+            "mean_abs_mbps": 48.679246877633204,
+            "n": 8424
+          },
+          {
+            "age": 18,
+            "feature": "lag_78",
+            "mean_abs_mbps": 45.21936705948012,
+            "n": 8424
+          },
+          {
+            "age": 48,
+            "feature": "lag_108",
+            "mean_abs_mbps": 45.06386287454838,
+            "n": 8424
+          },
+          {
+            "age": 57,
+            "feature": "lag_117",
+            "mean_abs_mbps": 42.37206011901124,
+            "n": 8424
+          },
+          {
+            "age": 14,
+            "feature": "lag_74",
+            "mean_abs_mbps": 41.83282112140573,
+            "n": 8424
+          },
+          {
+            "age": 39,
+            "feature": "lag_99",
+            "mean_abs_mbps": 39.105497225507,
+            "n": 8424
+          },
+          {
+            "age": 11,
+            "feature": "lag_71",
+            "mean_abs_mbps": 30.234090889436356,
+            "n": 8424
+          },
+          {
+            "age": 56,
+            "feature": "lag_116",
+            "mean_abs_mbps": 29.90438340045821,
+            "n": 8424
+          },
+          {
+            "age": 53,
+            "feature": "lag_113",
+            "mean_abs_mbps": 28.466977525745886,
+            "n": 8424
+          },
+          {
+            "age": 32,
+            "feature": "lag_92",
+            "mean_abs_mbps": 28.119304555801918,
+            "n": 8424
+          },
+          {
+            "age": 19,
+            "feature": "lag_79",
+            "mean_abs_mbps": 27.424542412551425,
+            "n": 8424
+          },
+          {
+            "age": 9,
+            "feature": "lag_69",
+            "mean_abs_mbps": 26.87914218514571,
+            "n": 8424
+          },
+          {
+            "age": 43,
+            "feature": "lag_103",
+            "mean_abs_mbps": 25.358748204915024,
+            "n": 8424
+          },
+          {
+            "age": 55,
+            "feature": "lag_115",
+            "mean_abs_mbps": 25.037279344362393,
+            "n": 8424
+          },
+          {
+            "age": 15,
+            "feature": "lag_75",
+            "mean_abs_mbps": 24.742024576673742,
+            "n": 8424
+          },
+          {
+            "age": 22,
+            "feature": "lag_82",
+            "mean_abs_mbps": 24.72557377970644,
+            "n": 8424
+          },
+          {
+            "age": 54,
+            "feature": "lag_114",
+            "mean_abs_mbps": 24.569088320220413,
+            "n": 8424
+          },
+          {
+            "age": 52,
+            "feature": "lag_112",
+            "mean_abs_mbps": 24.189303691566153,
+            "n": 8424
+          },
+          {
+            "age": 35,
+            "feature": "lag_95",
+            "mean_abs_mbps": 22.240758436782187,
+            "n": 8424
+          },
+          {
+            "age": 49,
+            "feature": "lag_109",
+            "mean_abs_mbps": 21.05293115363702,
+            "n": 8424
+          },
+          {
+            "age": 29,
+            "feature": "lag_89",
+            "mean_abs_mbps": 20.46764497923579,
+            "n": 8424
+          },
+          {
+            "age": 51,
+            "feature": "lag_111",
+            "mean_abs_mbps": 20.35422766403625,
+            "n": 8424
+          },
+          {
+            "age": 13,
+            "feature": "lag_73",
+            "mean_abs_mbps": 20.21972147876694,
+            "n": 8424
+          },
+          {
+            "age": 16,
+            "feature": "lag_76",
+            "mean_abs_mbps": 18.910539125982744,
+            "n": 8424
+          },
+          {
+            "age": 44,
+            "feature": "lag_104",
+            "mean_abs_mbps": 16.894602445929817,
+            "n": 8424
+          },
+          {
+            "age": 50,
+            "feature": "lag_110",
+            "mean_abs_mbps": 16.31277571991418,
+            "n": 8424
+          },
+          {
+            "age": 31,
+            "feature": "lag_91",
+            "mean_abs_mbps": 15.54975095184125,
+            "n": 8424
+          },
+          {
+            "age": 41,
+            "feature": "lag_101",
+            "mean_abs_mbps": 15.48399825712665,
+            "n": 8424
+          },
+          {
+            "age": 34,
+            "feature": "lag_94",
+            "mean_abs_mbps": 14.88288381979699,
+            "n": 8424
+          },
+          {
+            "age": 12,
+            "feature": "lag_72",
+            "mean_abs_mbps": 14.601589625917887,
+            "n": 8424
+          },
+          {
+            "age": 17,
+            "feature": "lag_77",
+            "mean_abs_mbps": 14.034080717794895,
+            "n": 8424
+          },
+          {
+            "age": 25,
+            "feature": "lag_85",
+            "mean_abs_mbps": 14.014658323344301,
+            "n": 8424
+          },
+          {
+            "age": 26,
+            "feature": "lag_86",
+            "mean_abs_mbps": 13.005139982026222,
+            "n": 8424
+          },
+          {
+            "age": 10,
+            "feature": "lag_70",
+            "mean_abs_mbps": 12.734300569851607,
+            "n": 8424
+          },
+          {
+            "age": 33,
+            "feature": "lag_93",
+            "mean_abs_mbps": 11.57428790541195,
+            "n": 8424
+          },
+          {
+            "age": 47,
+            "feature": "lag_107",
+            "mean_abs_mbps": 11.430807377547065,
+            "n": 8424
+          },
+          {
+            "age": 21,
+            "feature": "lag_81",
+            "mean_abs_mbps": 11.262197713035974,
+            "n": 8424
+          },
+          {
+            "age": 38,
+            "feature": "lag_98",
+            "mean_abs_mbps": 11.164789350084245,
+            "n": 8424
+          },
+          {
+            "age": 46,
+            "feature": "lag_106",
+            "mean_abs_mbps": 11.037168052218632,
+            "n": 8424
+          },
+          {
+            "age": 42,
+            "feature": "lag_102",
+            "mean_abs_mbps": 9.016411925374166,
+            "n": 8424
+          },
+          {
+            "age": 24,
+            "feature": "lag_84",
+            "mean_abs_mbps": 8.981903896520246,
+            "n": 8424
+          },
+          {
+            "age": 20,
+            "feature": "lag_80",
+            "mean_abs_mbps": 8.000484775612087,
+            "n": 8424
+          },
+          {
+            "age": 23,
+            "feature": "lag_83",
+            "mean_abs_mbps": 7.9482819386532375,
+            "n": 8424
+          },
+          {
+            "age": 28,
+            "feature": "lag_88",
+            "mean_abs_mbps": 7.761659473752124,
+            "n": 8424
+          },
+          {
+            "age": 27,
+            "feature": "lag_87",
+            "mean_abs_mbps": 6.0671652886607035,
+            "n": 8424
+          },
+          {
+            "age": 40,
+            "feature": "lag_100",
+            "mean_abs_mbps": 5.839770279313081,
+            "n": 8424
+          },
+          {
+            "age": 30,
+            "feature": "lag_90",
+            "mean_abs_mbps": 4.297977741355692,
+            "n": 8424
+          },
+          {
+            "age": 37,
+            "feature": "lag_97",
+            "mean_abs_mbps": 4.1018135032288425,
+            "n": 8424
+          }
+        ],
+        "high": [
+          {
+            "age": 0,
+            "feature": "lag_60",
+            "mean_abs_mbps": 1646.9039468839903,
+            "n": 2683
+          },
+          {
+            "age": 59,
+            "feature": "lag_119",
+            "mean_abs_mbps": 489.8974134450611,
+            "n": 2683
+          },
+          {
+            "age": 2,
+            "feature": "lag_62",
+            "mean_abs_mbps": 271.7805748369727,
+            "n": 2683
+          },
+          {
+            "age": 7,
+            "feature": "lag_67",
+            "mean_abs_mbps": 203.32263238275402,
+            "n": 2683
+          },
+          {
+            "age": 5,
+            "feature": "lag_65",
+            "mean_abs_mbps": 188.00729448244147,
+            "n": 2683
+          },
+          {
+            "age": 1,
+            "feature": "lag_61",
+            "mean_abs_mbps": 181.32739520241776,
+            "n": 2683
+          },
+          {
+            "age": 14,
+            "feature": "lag_74",
+            "mean_abs_mbps": 172.62379436549793,
+            "n": 2683
+          },
+          {
+            "age": 4,
+            "feature": "lag_64",
+            "mean_abs_mbps": 172.58818036248957,
+            "n": 2683
+          },
+          {
+            "age": 6,
+            "feature": "lag_66",
+            "mean_abs_mbps": 163.14607228061578,
+            "n": 2683
+          },
+          {
+            "age": 11,
+            "feature": "lag_71",
+            "mean_abs_mbps": 135.91796332152308,
+            "n": 2683
+          },
+          {
+            "age": 8,
+            "feature": "lag_68",
+            "mean_abs_mbps": 119.74326570923543,
+            "n": 2683
+          },
+          {
+            "age": 35,
+            "feature": "lag_95",
+            "mean_abs_mbps": 103.23790527702744,
+            "n": 2683
+          },
+          {
+            "age": 3,
+            "feature": "lag_63",
+            "mean_abs_mbps": 91.16062118367965,
+            "n": 2683
+          },
+          {
+            "age": 18,
+            "feature": "lag_78",
+            "mean_abs_mbps": 82.7563318122113,
+            "n": 2683
+          },
+          {
+            "age": 10,
+            "feature": "lag_70",
+            "mean_abs_mbps": 73.21057235665114,
+            "n": 2683
+          },
+          {
+            "age": 12,
+            "feature": "lag_72",
+            "mean_abs_mbps": 71.41291819926593,
+            "n": 2683
+          },
+          {
+            "age": 15,
+            "feature": "lag_75",
+            "mean_abs_mbps": 65.24566549538162,
+            "n": 2683
+          },
+          {
+            "age": 34,
+            "feature": "lag_94",
+            "mean_abs_mbps": 62.88840036423814,
+            "n": 2683
+          },
+          {
+            "age": 19,
+            "feature": "lag_79",
+            "mean_abs_mbps": 57.78153351368053,
+            "n": 2683
+          },
+          {
+            "age": 56,
+            "feature": "lag_116",
+            "mean_abs_mbps": 57.349484045604164,
+            "n": 2683
+          },
+          {
+            "age": 55,
+            "feature": "lag_115",
+            "mean_abs_mbps": 54.26346551315207,
+            "n": 2683
+          },
+          {
+            "age": 53,
+            "feature": "lag_113",
+            "mean_abs_mbps": 51.46161739469863,
+            "n": 2683
+          },
+          {
+            "age": 20,
+            "feature": "lag_80",
+            "mean_abs_mbps": 49.813046911018375,
+            "n": 2683
+          },
+          {
+            "age": 58,
+            "feature": "lag_118",
+            "mean_abs_mbps": 49.70949781620809,
+            "n": 2683
+          },
+          {
+            "age": 9,
+            "feature": "lag_69",
+            "mean_abs_mbps": 49.07650706043347,
+            "n": 2683
+          },
+          {
+            "age": 57,
+            "feature": "lag_117",
+            "mean_abs_mbps": 48.06393815086619,
+            "n": 2683
+          },
+          {
+            "age": 36,
+            "feature": "lag_96",
+            "mean_abs_mbps": 45.84194636557069,
+            "n": 2683
+          },
+          {
+            "age": 51,
+            "feature": "lag_111",
+            "mean_abs_mbps": 41.62651232654729,
+            "n": 2683
+          },
+          {
+            "age": 17,
+            "feature": "lag_77",
+            "mean_abs_mbps": 39.8691679456945,
+            "n": 2683
+          },
+          {
+            "age": 43,
+            "feature": "lag_103",
+            "mean_abs_mbps": 39.11632891201757,
+            "n": 2683
+          },
+          {
+            "age": 54,
+            "feature": "lag_114",
+            "mean_abs_mbps": 38.1425159669971,
+            "n": 2683
+          },
+          {
+            "age": 41,
+            "feature": "lag_101",
+            "mean_abs_mbps": 33.79653836761199,
+            "n": 2683
+          },
+          {
+            "age": 48,
+            "feature": "lag_108",
+            "mean_abs_mbps": 33.21721066363042,
+            "n": 2683
+          },
+          {
+            "age": 38,
+            "feature": "lag_98",
+            "mean_abs_mbps": 29.92405416286629,
+            "n": 2683
+          },
+          {
+            "age": 44,
+            "feature": "lag_104",
+            "mean_abs_mbps": 29.309864189788183,
+            "n": 2683
+          },
+          {
+            "age": 13,
+            "feature": "lag_73",
+            "mean_abs_mbps": 26.090370389310408,
+            "n": 2683
+          },
+          {
+            "age": 52,
+            "feature": "lag_112",
+            "mean_abs_mbps": 25.85304786548424,
+            "n": 2683
+          },
+          {
+            "age": 50,
+            "feature": "lag_110",
+            "mean_abs_mbps": 25.830272724316014,
+            "n": 2683
+          },
+          {
+            "age": 39,
+            "feature": "lag_99",
+            "mean_abs_mbps": 24.371884627825192,
+            "n": 2683
+          },
+          {
+            "age": 16,
+            "feature": "lag_76",
+            "mean_abs_mbps": 22.602006803596815,
+            "n": 2683
+          },
+          {
+            "age": 47,
+            "feature": "lag_107",
+            "mean_abs_mbps": 22.104895079842354,
+            "n": 2683
+          },
+          {
+            "age": 45,
+            "feature": "lag_105",
+            "mean_abs_mbps": 22.02715495655638,
+            "n": 2683
+          },
+          {
+            "age": 21,
+            "feature": "lag_81",
+            "mean_abs_mbps": 21.52619687992381,
+            "n": 2683
+          },
+          {
+            "age": 27,
+            "feature": "lag_87",
+            "mean_abs_mbps": 19.823333935233816,
+            "n": 2683
+          },
+          {
+            "age": 29,
+            "feature": "lag_89",
+            "mean_abs_mbps": 17.372471206808658,
+            "n": 2683
+          },
+          {
+            "age": 30,
+            "feature": "lag_90",
+            "mean_abs_mbps": 16.88756638057419,
+            "n": 2683
+          },
+          {
+            "age": 46,
+            "feature": "lag_106",
+            "mean_abs_mbps": 16.704866294477288,
+            "n": 2683
+          },
+          {
+            "age": 42,
+            "feature": "lag_102",
+            "mean_abs_mbps": 16.681292909808093,
+            "n": 2683
+          },
+          {
+            "age": 23,
+            "feature": "lag_83",
+            "mean_abs_mbps": 15.962591379014146,
+            "n": 2683
+          },
+          {
+            "age": 25,
+            "feature": "lag_85",
+            "mean_abs_mbps": 15.413624153573496,
+            "n": 2683
+          },
+          {
+            "age": 32,
+            "feature": "lag_92",
+            "mean_abs_mbps": 14.24315165541233,
+            "n": 2683
+          },
+          {
+            "age": 24,
+            "feature": "lag_84",
+            "mean_abs_mbps": 12.851589319492303,
+            "n": 2683
+          },
+          {
+            "age": 49,
+            "feature": "lag_109",
+            "mean_abs_mbps": 12.761588314943157,
+            "n": 2683
+          },
+          {
+            "age": 33,
+            "feature": "lag_93",
+            "mean_abs_mbps": 9.881789891710877,
+            "n": 2683
+          },
+          {
+            "age": 22,
+            "feature": "lag_82",
+            "mean_abs_mbps": 8.466103851284236,
+            "n": 2683
+          },
+          {
+            "age": 37,
+            "feature": "lag_97",
+            "mean_abs_mbps": 8.307426243995469,
+            "n": 2683
+          },
+          {
+            "age": 26,
+            "feature": "lag_86",
+            "mean_abs_mbps": 7.9833022338691215,
+            "n": 2683
+          },
+          {
+            "age": 31,
+            "feature": "lag_91",
+            "mean_abs_mbps": 6.872232317366331,
+            "n": 2683
+          },
+          {
+            "age": 28,
+            "feature": "lag_88",
+            "mean_abs_mbps": 6.033861892284674,
+            "n": 2683
+          },
+          {
+            "age": 40,
+            "feature": "lag_100",
+            "mean_abs_mbps": 5.505473795807544,
+            "n": 2683
+          }
+        ]
+      }
+    }
+  ]
+}
